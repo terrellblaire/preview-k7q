@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="img/logo-green.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<title>Al-Ziyarah</title>
+<meta name="description" content="Al-Ziyarah visite la Mosquée du Prophète à Médine en votre nom : le salam au Prophète ﷺ sur sa tombe, la prière, la récitation du Coran et des invocations pour vous, chaque jour, chaque nuit de vendredi ou une seule fois.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Amiri:wght@400;700&amp;display=swap" rel="stylesheet">
+<!-- Amiri is only for ﷺ, the greeting line and «الزيارة»: this cut-down copy (about 45 KB, not 208 KB) serves those letters.
+     It is listed after the full font, so it wins for them; the full Arabic file loads only if other Arabic text appears. -->
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&amp;text=%20%D8%A7%D8%A8%D8%A9%D8%AF%D8%B1%D8%B2%D8%B3%D8%B9%D9%83%D9%84%D9%85%D9%87%D9%88%D9%8A%D9%8E%D9%8F%D9%91%D9%92%D9%B0%EF%B7%BA&amp;display=swap" rel="stylesheet">
+
+
+<style>:root{color-scheme:light; /* Always the light look (the owner chose it), even when the device is in dark mode. */
+/* Palette "Emerald & Brass" (chosen Dec 2026): emerald green, muted brass, soft ivory. */
+--bg:light-dark(#fffdf9,#0a1612);--ink:light-dark(#18231f,#e8efeb);--mute:light-dark(#55625c,#a3b6ad);
+--teal:#14453a;--teal2:light-dark(#14453a,#6cc3a0);--sand:light-dark(#f5f0e6,#17241e);--line:light-dark(#e2dacb,#2a3a33);
+--gold:#c79a4a;--card:light-dark(#ffffff,#11211a);--field:light-dark(#fff,#0e1c16);--bad:light-dark(#b3261e,#ff8a80);
+/* The header and top of the page, gold text on it, text on gold, and the footer. */
+--top:var(--teal);--on-top:#fff;--on-top-mute:#d3e3dc;--top-invert:0;--gold-soft:#e2c48a;--on-gold:#1d1606;
+--deep:#0d2a22;--on-deep:#c8d8d0;
+/* Gold text on light backgrounds (the pale gold is only for the dark top of the page). */
+--gold-ink:light-dark(#7d5b22,#e2c48a)}
+header{box-shadow:0 1px 0 color-mix(in srgb,var(--on-top) 12%,transparent)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,Amiri,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Inter,Amiri,system-ui,sans-serif;font-weight:700;letter-spacing:-.02em;line-height:1.15;margin:0 0 .5em}
+h1{font-size:clamp(32px,4.6vw,48px)}h2{font-size:clamp(26px,3.2vw,36px)}h3{font-size:20px;font-weight:600;letter-spacing:-.01em}
+p{margin:0 0 1em;max-width:68ch}
+a{color:inherit}
+[hidden]{display:none!important}
+.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.small{font-size:14px;color:var(--mute)}
+.ar{font-family:Amiri,serif;font-size:1.3em}
+.gold-ar{color:var(--gold-soft);margin-bottom:.4em}
+header{position:sticky;top:0;z-index:5;background:var(--top);color:var(--on-top);padding-inline:max(5vw,16px)}
+/* The header's padding is outside .wrap, so its logo and menu line up with the page's content edges. */
+header .wrap{display:flex;align-items:center;gap:16px;padding:10px 0;flex-wrap:wrap}
+.logo{font-family:Inter,sans-serif;font-weight:700;letter-spacing:-.02em;font-size:21px;text-decoration:none;margin-inline-end:auto;display:flex;align-items:center;gap:10px}
+.logo .ar{font-size:22px;color:var(--gold-soft)}
+nav{display:flex;gap:4px;flex-wrap:wrap;align-items:center}
+nav a,nav button{text-decoration:none;padding:10px 12px;border-radius:8px;font:15px Inter,sans-serif;color:inherit;background:none;border:0;cursor:pointer}
+nav a:hover,nav button:hover,nav a:focus-visible{background:color-mix(in srgb,currentColor 12%,transparent)}
+nav a.cta{background:var(--gold);color:var(--on-gold);font-weight:600}
+nav button[aria-current=page]{background:color-mix(in srgb,currentColor 16%,transparent)}
+.hero{background:var(--top);color:var(--on-top);padding-top:clamp(28px,4vw,52px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero p{color:var(--on-top-mute);font-size:17px}
+.hero p.sub{font-size:clamp(20px,2.4vw,26px);line-height:1.3;font-weight:600;color:var(--gold-soft);margin:-.15em 0 .8em}
+.hero svg{width:100%;height:auto;display:block;border-radius:18px}
+@media(max-width:820px){.hero{padding-top:0}.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero .wrap{padding-top:18px}}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border-radius:10px;border:0;font:600 16px Inter,sans-serif;cursor:pointer;text-decoration:none}
+.btn.gold{background:var(--gold);color:var(--on-gold)}
+.btn.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
+.btn.teal{background:var(--teal);color:#fff}
+.btn.sm{min-height:40px;padding:0 12px;font-size:14px}
+.btn:disabled{opacity:.55;cursor:wait}
+.btn.wide{width:100%}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,nav a:focus-visible,nav button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+/* The three facts take the width their words need, so a short fact such as "In your language" stays on one line. */
+.facts{display:flex;flex-wrap:wrap;gap:18px 40px;margin-top:26px;font-size:14px;color:var(--on-top-mute)}
+.facts > div{max-width:230px}
+@media(max-width:600px){.facts{gap:18px 24px}.facts > div{flex:1 1 140px}}
+.facts b{display:block;font-family:Inter,sans-serif;font-size:22px;color:var(--on-top);font-weight:700;letter-spacing:-.01em;line-height:1.25;margin-bottom:4px}
+.pk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:18px}
+.pk article{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;display:flex;flex-direction:column}
+.pk article.pop{border:2px solid var(--gold)}
+.pk .time{font-weight:600;color:var(--teal2);font-size:15px;margin-bottom:8px}
+.pk .price{font-family:Inter,sans-serif;font-weight:700;letter-spacing:-.02em;font-size:32px;color:var(--teal2)}
+.pk .per{font-size:14px;color:var(--mute);margin-bottom:6px}
+.pk ul{padding-inline-start:18px;margin:6px 0 18px;font-size:15px}
+.pk .btn{margin-top:auto}
+.tag{align-self:flex-start;font-size:13px;padding:2px 10px;border-radius:20px;background:var(--gold);color:var(--on-gold);margin-bottom:10px}
+.sandband{background:var(--sand)}
+/* Two sections of the same colour next to each other get a fine line between them. */
+.band:not(.sandband,.hero,footer) + .band:not(.sandband,.hero,footer),.sandband + .sandband{border-top:1px solid var(--line)}
+/* Longer plans cost less: a quiet row of small labels under the cards (the cards show the 1-month price). */
+.disc{display:flex;flex-wrap:wrap;gap:8px 10px;margin-top:20px}
+.disc div{display:flex;align-items:baseline;gap:8px;padding:6px 14px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:14px;color:var(--mute)}
+.disc b{font:700 15px Inter,sans-serif;color:var(--teal2)}
+.two{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+form.card,.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,3vw,30px)}
+fieldset{border:0;padding:0;margin:0 0 20px}
+legend{font-weight:700;font-size:17px;margin-bottom:10px;color:var(--teal2)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px}
+label{display:block;font-size:14px;font-weight:600;margin-bottom:5px}
+input,select,textarea{width:100%;font:16px Inter,sans-serif;padding:11px 12px;border-radius:9px;border:1.5px solid var(--line);background:var(--field);color:var(--ink);min-height:46px}
+textarea{min-height:90px;resize:vertical}
+.mt{margin-top:14px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--sand);padding:5px;border-radius:12px;margin-bottom:12px}
+.seg label{display:flex;justify-content:center;align-items:center;min-height:44px;margin:0;border-radius:9px;cursor:pointer;font-size:15px}
+.seg input{position:absolute;opacity:0;width:1px;height:1px;min-height:0}
+.seg label:has(input:checked){background:var(--teal);color:#fff}
+.seg label:has(input:focus-visible){outline:3px solid var(--gold)}
+.opts{display:grid;gap:8px}
+.opts label,.radio label{display:flex;align-items:center;gap:10px;font-weight:500;border:1.5px solid var(--line);border-radius:10px;padding:10px 14px;min-height:46px;cursor:pointer;margin:0}
+.opts label span{margin-inline-start:auto;color:var(--mute);font-size:14px;text-align:end}
+.opts input,.radio input{width:20px;height:20px;min-height:0;accent-color:var(--teal2);flex:none}
+.opts label:has(input:checked),.radio label:has(input:checked){border-color:var(--teal2);background:var(--sand)}
+.radio{display:flex;gap:8px;flex-wrap:wrap}
+.grouphead{margin:6px 0 0;font-weight:600}
+.schedpat{margin-bottom:10px}
+.datebox{margin:18px 0 14px}.datebox label{display:block}
+.msg{border-radius:10px;padding:12px 14px;margin:12px 0 0;font-size:15px}
+.msg.err{background:color-mix(in srgb,var(--bad) 12%,transparent);color:var(--bad)}
+.msg.ok{background:var(--sand)}
+.msg.warn{background:#fff4cf;border:1px solid #e3c461;color:var(--ink)}
+.sandband > .wrap > .msg.ok{background:var(--card);border-inline-start:4px solid var(--gold);margin-bottom:16px}
+.summary{position:sticky;top:84px;background:var(--teal);color:#fff;border-radius:16px;padding:24px}
+.summary .row{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid #ffffff26;font-size:15px}
+.summary .row b{text-align:end}
+.summary .total{font-family:Inter,sans-serif;font-weight:700;letter-spacing:-.02em;font-size:32px;margin-top:10px}
+.summary p{color:#cfe4da;font-size:14px}
+.incl p{margin:14px 0 4px}.incl ul{margin:0;padding-inline-start:18px;font-size:14px;line-height:1.5}
+.summary .incl ul{color:#cfe4da}
+.review .incl{color:var(--mute);border-top:1px solid var(--line);margin-top:12px}
+.two.laststep{grid-template-columns:minmax(0,720px);justify-content:center}.two.laststep .summary{display:none}
+.bar{height:10px;border-radius:6px;background:var(--sand);overflow:hidden;margin:6px 0 4px}
+.bar i{display:block;height:100%;width:0;background:var(--teal2)}
+.days{display:grid;grid-template-columns:repeat(auto-fill,minmax(42px,1fr));gap:6px;margin:12px 0 16px}
+.days span{aspect-ratio:1;border-radius:8px;display:grid;place-items:center;font-size:12px;border:1.5px solid var(--line);color:var(--mute);text-align:center;line-height:1.1}
+.days span.ok{background:var(--teal);border-color:var(--teal);color:#fff}
+.log{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:8px}
+.log li{border-inline-start:3px solid var(--teal2);padding-block:4px;padding-inline:12px 0;font-size:15px}
+.log span{display:block;font-size:13px;color:var(--mute)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:start;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-size:13px;color:var(--mute);font-weight:600}
+td.num,th.num{text-align:end;font-variant-numeric:tabular-nums}
+td:first-child{white-space:nowrap}
+.st{display:inline-block;padding:3px 10px;border-radius:20px;font-size:13px;background:var(--sand);white-space:nowrap}
+.st.overdue{background:color-mix(in srgb,var(--bad) 15%,transparent);color:var(--bad)}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:16px;margin-bottom:20px}
+.kpi div{border-top:3px solid var(--teal2);padding-top:8px;font-size:14px;color:var(--mute)}
+.kpi b{display:block;font-family:Inter,sans-serif;font-size:28px;color:var(--ink);font-weight:700}
+.rowhead{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:14px}
+.rowhead select{width:auto}
+.linkbtn{background:none;border:0;padding:0;font:inherit;color:var(--teal2);text-decoration:underline;cursor:pointer;min-height:0}
+details{border-bottom:1px solid var(--line);padding:14px 0}
+summary{cursor:pointer;font-weight:600;font-size:17px;min-height:30px}
+details p{margin:10px 0 0}
+footer{background:var(--deep);color:var(--on-deep);font-size:14px}
+footer .wrap{display:flex;gap:24px;flex-wrap:wrap;justify-content:space-between}
+footer b{font-family:Inter,sans-serif;font-size:18px;color:#fff;font-weight:700}
+.login{max-width:420px;margin:8vh auto}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start;white-space:normal}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mute)}.stack td:empty{display:none}}
+.thumbs{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.thumbs img{width:96px;height:72px;object-fit:cover;border-radius:8px;display:block;border:1px solid var(--line)}
+.loc{font-size:12px;padding:1px 8px;border-radius:12px;background:var(--sand)}
+.loc.elsewhere{background:color-mix(in srgb,var(--bad) 15%,transparent);color:var(--bad)}
+pre.msgtext{white-space:pre-wrap;font:14px/1.5 Inter,sans-serif;background:var(--sand);padding:12px;border-radius:10px;margin:8px 0}
+.preview{font-size:14px;color:var(--mute);margin-top:6px}
+.skip{position:absolute;inset-inline-start:12px;top:-100px;z-index:20;padding:12px 16px;border-radius:10px;background:var(--gold);color:var(--on-gold);font-weight:600;text-decoration:none}
+.skip:focus{top:12px;outline:3px solid var(--on-top);outline-offset:2px}
+main:focus{outline:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:18px 0 8px}
+.modes label{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;cursor:pointer;margin:0}
+.modes label:has(input:checked){border-color:var(--teal2);box-shadow:0 0 0 1px var(--teal2)}
+.modes input{width:20px;height:20px;min-height:0;margin-top:2px;accent-color:var(--teal2);flex:none}
+.modes b{display:block;font-size:17px;color:var(--ink)}
+.modes small{display:block;color:var(--mute);font-size:14px;line-height:1.45;margin-top:2px;font-weight:400}
+.modes.inform{margin:0}.modes.inform label{background:transparent}.modes.inform label:has(input:checked){background:var(--sand);box-shadow:none}
+/* Plans: one section. The cards hold every price; the choices above them decide which shows (no script needed). */
+.planseg{grid-template-columns:repeat(3,1fr)}
+.singlenote{display:none}
+#plans:has([name=planView][value=single]:checked) :is(#recurringList,#discList){display:none}
+#plans:has([name=planView][value=single]:checked) .singlenote{display:block}
+#plans:not(:has([name=planView][value=single]:checked)) #singleList{display:none}
+#plans:has([name=viewMode][value=group]:checked) [data-mode=private],
+#plans:has([name=viewMode][value=private]:checked) [data-mode=group],
+#plans:has([name=planView][value=daily]:checked) [data-pat=thursday],
+#plans:has([name=planView][value=thursday]:checked) [data-pat=daily]{display:none}
+.plantools{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 24px;margin:6px 0 22px}.plantools .planseg{margin:0;flex:1 1 300px}
+.curpick{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--mute)}.curpick[hidden]{display:none}
+.curpick select{width:auto;min-height:44px;padding:8px 10px;border-radius:10px;background:var(--card);color:var(--ink);border:1px solid var(--line);font:600 15px Inter,sans-serif}
+.curpick select option{color:#13201b;background:#fff}
+.summary .total .small{font:15px Inter,sans-serif;color:inherit;opacity:.85}
+.summary .total .charged{display:block;font:15px/1.5 Inter,sans-serif;margin-top:6px;opacity:.9}
+.renewal{border-top:1px solid var(--line);padding-top:12px}
+/* Ways to pay */
+.payms{display:grid;gap:10px;margin-top:12px}
+.paym{border:1.5px solid var(--line);border-radius:12px;padding:0 16px;background:var(--card)}
+.paym[open]{border-color:var(--teal2);padding-bottom:16px}
+.paym summary{cursor:pointer;font-weight:600;min-height:52px;display:flex;align-items:center;list-style-position:inside}
+.paym summary::marker{color:var(--teal2)}
+.paym summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:8px}
+.howto{white-space:pre-wrap;background:var(--sand);border-radius:10px;padding:12px 14px;font-size:15px;overflow-wrap:anywhere}
+.badge{display:inline-block;min-width:20px;padding:0 6px;margin-inline-start:6px;border-radius:10px;background:var(--gold);color:var(--on-gold);font-size:12px;font-weight:700;line-height:20px;text-align:center}
+input.inline{width:auto;min-height:0;margin-inline-end:8px;vertical-align:middle}
+
+/* Languages: menu, suggestion bar, scripts and right-to-left */
+.langmenu{position:relative;border:0;padding:0}
+.langmenu summary{list-style:none;cursor:pointer;padding:10px 12px;border-radius:8px;font:15px Inter,sans-serif;white-space:nowrap}
+.langmenu summary::-webkit-details-marker{display:none}
+.langmenu summary:hover,.langmenu[open] summary{background:color-mix(in srgb,currentColor 12%,transparent)}
+.langmenu summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.langmenu ul{position:absolute;inset-inline-end:0;top:calc(100% + 6px);z-index:10;list-style:none;margin:0;padding:6px;min-width:190px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 30px #0003}
+.langmenu li a{display:block;padding:9px 12px;border-radius:8px;text-decoration:none;font-size:16px}
+.langmenu li a:hover,.langmenu li a:focus-visible{background:var(--sand)}
+.langmenu li a[aria-current]{font-weight:700;background:var(--sand)}
+.langmenu li a[dir=rtl]{text-align:right}
+.langbar{display:flex;justify-content:center;align-items:center;gap:14px;padding:10px 16px;background:var(--gold);color:var(--on-gold);font-weight:600}
+.langbar a{color:inherit}
+.langbar button{border:0;background:none;font-size:22px;line-height:1;cursor:pointer;color:inherit;padding:0 6px}
+[dir=rtl] .opts label span{text-align:left}
+[dir=rtl] .langmenu li a[dir=ltr]{text-align:left}
+/* Arabic, Persian and Urdu text has tall letters and marks: more line height, and fonts made for the script. */
+:root[lang=ar] body{font-family:'Noto Sans Arabic',Inter,Tahoma,sans-serif;line-height:1.8}
+:root[lang=ur] body{font-family:'Noto Nastaliq Urdu','Noto Sans Arabic',Tahoma,serif;line-height:2.1}
+:root[lang=ar] :is(h1,h2,h3,.pk .price,.disc b,.facts b,.summary .total,.logo,footer b,.certmini b){font-family:'Noto Sans Arabic',Amiri,sans-serif;letter-spacing:0;line-height:1.45}
+:root[lang=ur] :is(h1,h2,h3,.certmini b){font-family:'Noto Nastaliq Urdu',serif;line-height:1.9}
+:root[lang=ur] :is(input,select,textarea,button,.btn,nav a,.langmenu summary){font-family:'Noto Nastaliq Urdu',Tahoma,sans-serif}
+:root[lang=ar] :is(input,select,textarea,button,.btn,nav a,.langmenu summary){font-family:inherit}
+:root[lang=hi] body{font-family:'Noto Sans Devanagari',Inter,Amiri,sans-serif;line-height:1.75}
+:root[lang=hi] :is(h1,h2,h3,.facts b,.certmini b){font-family:'Noto Sans Devanagari',Amiri,sans-serif;font-weight:600;line-height:1.35}
+:root[lang=hi] :is(input,select,textarea,button,.btn,nav a,.langmenu summary){font-family:'Noto Sans Devanagari',Inter,sans-serif}
+/* Prices, booking numbers and links stay left to right inside right-to-left text. */
+[dir=rtl] :is(.price,.total,input[type=email],input[type=tel],input[type=date],#lookRef){direction:ltr;unicode-bidi:isolate}
+[dir=rtl] .price,[dir=rtl] .total{text-align:right}
+/* Legal pages and footer links */
+.footlinks{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:flex-start}
+.footlinks a{color:inherit}
+.agree{margin:10px 0 0;text-align:center}
+.legal{max-width:820px;margin:0 auto;padding:clamp(20px,4vw,44px)}
+.legal h1{font-size:clamp(30px,4vw,42px)}
+.legal h2{font-size:22px;margin:1.6em 0 .4em}
+.legal ul{padding-inline-start:1.2em}
+.legal li{margin:.35em 0}
+.legal mark.todo{background:#ffe08a;color:#3b2a00;padding:0 4px;border-radius:4px}
+.langbar-note{max-width:820px;margin:0 auto 14px;padding:10px 14px;background:#fff7e0;border:1px solid #f0d58a;border-radius:10px;font-size:14px}
+.legal[lang=en]{font-family:Inter,Amiri,system-ui,sans-serif;line-height:1.6;text-align:left}
+.legal[lang=en] :is(h1,h2){font-family:Inter,Amiri,system-ui,sans-serif;line-height:1.2}
+
+/* Phone menu: a menu button (a checkbox, so it works without scripts) opens the links under the header. */
+.navtoggle{display:none}
+@media(max-width:900px){
+  header .wrap{row-gap:0}
+  .navtoggle{display:block;appearance:none;-webkit-appearance:none;margin:0;width:46px;height:46px;min-height:0;padding:0;border:0;border-radius:10px;cursor:pointer;filter:invert(var(--top-invert));
+    background:#ffffff1f url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M4 7h16M4 12h16M4 17h16'/%3E%3C/svg%3E") center/24px no-repeat}
+  .navtoggle:checked{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M6 6l12 12M18 6L6 18'/%3E%3C/svg%3E")}
+  .navtoggle:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+  .navtoggle ~ nav{display:none;flex-basis:100%;flex-direction:column;align-items:stretch;gap:2px;padding:8px 0 14px}
+  .navtoggle:checked ~ nav{display:flex}
+  .navtoggle ~ nav a,.navtoggle ~ nav button,.navtoggle ~ nav .langmenu summary{padding:12px;font-size:17px;text-align:start}
+  .navtoggle ~ nav a.cta{text-align:center;margin-top:6px}
+  .navtoggle ~ nav .langmenu ul{position:static;margin-top:4px;box-shadow:none}
+}
+/* Phones: "Book now" stays at the bottom of the screen, except while the booking form is showing. */
+.bookbar{display:none}
+@media(max-width:820px){
+  .bookbar{position:fixed;inset-inline:0;bottom:0;z-index:6;display:flex;align-items:center;gap:12px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));
+    background:var(--card);color:var(--ink);box-shadow:0 -6px 20px #0000002e;transition:transform .25s}
+  .bookbar[hidden]{display:none!important}
+  .bookbar span{margin-inline-end:auto;font-weight:600}
+  .bookbar .btn{padding:0 26px}
+  .bookbar.away{transform:translateY(110%)}
+  body:has(.bookbar:not([hidden])) footer{padding-bottom:96px}
+}
+@media(prefers-reduced-motion:reduce){.bookbar{transition:none}}
+.lead{font-size:17px;color:var(--mute)}
+/* How it works */
+.how{list-style:none;padding:0;margin:24px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px;counter-reset:how}
+.how li{counter-increment:how;border:1px solid var(--line);border-radius:18px;padding:26px;position:relative;background:var(--card)}
+.how li::before{content:counter(how);position:absolute;inset-inline-end:22px;top:20px;width:40px;height:40px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font:700 20px Inter,sans-serif}
+.how svg{width:38px;height:38px;fill:none;stroke:var(--gold);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;margin-bottom:12px}
+.how h3{margin-bottom:8px}
+.how p{margin:0;color:var(--mute)}
+/* Plans: switch between daily and Friday-night totals */
+.planseg{max-width:520px;margin:6px 0 22px}
+.pk .per b{color:var(--ink);font-weight:600}
+.pervisit{font-size:13px;color:var(--mute);border-top:1px dashed var(--line);padding-top:8px;margin:6px 0 4px}
+/* Example update */
+.upd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px) minmax(0,260px);gap:clamp(20px,4vw,48px);align-items:center}
+@media(max-width:980px){.upd{grid-template-columns:minmax(0,1fr)}.upd .phone,.upd .certmini{justify-self:center;width:min(100%,380px)}}
+.ticks{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.ticks li{padding-inline-start:30px;position:relative}
+.ticks li::before{content:"";position:absolute;inset-inline-start:0;top:.25em;width:20px;height:20px;border-radius:50%;background:var(--teal) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12l4 4 8-8'/%3E%3C/svg%3E") center/14px no-repeat}
+.phone{margin:0;position:relative;background:#101814;border-radius:48px;padding:11px;box-shadow:0 0 0 2px #3a4641,0 24px 60px #14453a47;max-width:380px;justify-self:center;width:100%}
+.phone::before,.phone::after{content:"";position:absolute;width:4px;border-radius:3px;background:#2b3531}
+.phone::before{inset-inline-start:-5px;top:110px;height:58px;box-shadow:0 74px 0 #2b3531}
+.phone::after{inset-inline-end:-5px;top:150px;height:84px}
+.phone .screen{border-radius:38px;overflow:hidden;background:#ece5dd;display:flex;flex-direction:column}
+.sbar{display:flex;align-items:center;justify-content:space-between;background:var(--teal);color:#fff;font:600 14px Inter,sans-serif;padding:12px 24px 4px 30px;position:relative;height:44px}
+.sbar .island{position:absolute;left:50%;top:10px;width:96px;height:28px;margin-left:-48px;border-radius:20px;background:#000}
+.sicons{display:flex;gap:5px;align-items:center}.sicons svg{height:11px;width:auto;fill:currentColor}
+.phonehead{display:flex;align-items:center;gap:10px;background:var(--teal);color:#fff;padding:8px 16px 12px}
+.phonehead .back{width:11px;height:18px;flex:none;color:var(--gold-soft)}
+[dir=rtl] .phonehead .back{transform:scaleX(-1)}
+.phonehead .av{width:38px;height:38px;border-radius:50%;background:var(--deep);border:1.5px solid var(--gold);display:grid;place-items:center;flex:none}
+.phonehead .av img{height:25px;width:auto}
+.phonehead b{font-size:16px}
+.phonehead .tick{width:17px;height:17px;fill:var(--gold);flex:none;margin-inline-start:-4px}
+.exa{margin-inline-start:auto;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:var(--gold);color:var(--on-gold);padding:3px 8px;border-radius:6px}
+.bubble{flex:1;padding:16px 14px 14px;background-color:#ece5dd;background-image:radial-gradient(#d9cfc3 1px,transparent 1.2px);background-size:18px 18px;display:flex;flex-direction:column}
+.bubble p{background:#fff;color:#13201b;border-radius:4px 16px 16px 16px;padding:9px 12px;margin:0 0 5px;font-size:15px;line-height:1.45;max-width:92%;align-self:flex-start;box-shadow:0 1px 1px #0000001a}
+[dir=rtl] .bubble p{border-radius:16px 4px 16px 16px}
+.bubble p + p{border-radius:16px}
+.bubble p:first-child{position:relative}
+.bubble p:first-child::before{content:"";position:absolute;top:0;inset-inline-start:-7px;border-top:9px solid #fff;border-inline-start:8px solid transparent}
+.bubble p:last-of-type{margin-bottom:0}
+.bubble .stamp{align-self:flex-start;margin:4px 6px 0;font:12px Inter,sans-serif;color:#6b7a73;display:flex;gap:3px;align-items:center}
+.bubble .stamp svg{width:16px;height:9px;color:#3c8fc4}
+.typebar{display:flex;gap:8px;align-items:center;background:#f6f3ee;padding:8px 10px 6px}
+.typebar span{flex:1;height:36px;border-radius:18px;background:#fff;border:1px solid #e3ddd3}
+.typebar i{width:36px;height:36px;border-radius:50%;background:var(--teal);display:grid;place-items:center}
+.typebar svg{width:18px;height:18px;fill:#fff}
+.homebar{display:block;background:#f6f3ee;height:22px;position:relative}
+.homebar::after{content:"";position:absolute;left:50%;top:8px;width:120px;margin-left:-60px;height:5px;border-radius:3px;background:#13201b}
+.certmini{background:#fff;color:#13201b;border:2px solid var(--gold);outline:8px solid #fff;box-shadow:0 10px 30px #0000001f;padding:22px 16px;text-align:center;display:grid;gap:8px;justify-items:center;transform:rotate(1.5deg);margin:8px}
+.certmini .ar{color:var(--teal)}
+.certmini b{font:700 20px Inter,Amiri,sans-serif}
+.certmini b.nm{color:var(--teal);font-size:20px}
+.certmini small{font-size:13px;color:#4d5e57}
+.certmini .exa{margin:0}
+/* Booking form in steps */
+.steps{list-style:none;padding:0;margin:0 0 20px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;counter-reset:st}
+.steps li{counter-increment:st;font-size:13px;color:var(--mute);padding-top:10px;border-top:4px solid var(--line)}
+.steps li::before{content:counter(st) ". "}
+.steps li.done{border-color:var(--teal2)}
+.steps li[aria-current]{border-color:var(--gold);color:var(--ink);font-weight:700}
+@media(max-width:600px){
+  /* Phones: four bars, and the name of the current step on one line under them. */
+  .steps{position:relative;padding-bottom:26px}
+  .steps li{font-size:0}.steps li::before{content:none}
+  .steps li[aria-current] span{position:absolute;inset-inline-start:0;bottom:0;font-size:14px;white-space:nowrap}
+  .steps li[aria-current] span::before{content:counter(st) ". "}
+}
+.stepnav{display:flex;gap:10px;margin-top:6px}
+.stepnav .btn{flex:1}
+.stepnav [hidden]{display:none}
+form.stepped .step fieldset:last-child{margin-bottom:12px}
+.review{border:1px solid var(--line);border-radius:12px;padding:6px 16px 14px;margin-bottom:16px}
+.review .row{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+.review .row b{text-align:end}
+.review .total{font-family:Inter,sans-serif;font-weight:700;letter-spacing:-.02em;font-size:28px;margin-top:8px;color:var(--teal2)}
+.review .total .small{font:15px Inter,sans-serif}
+.review .total .charged{display:block;font:14px/1.5 Inter,sans-serif;color:var(--mute);margin-top:4px}
+#book form.card{scroll-margin-top:84px}
+/* Common questions: two groups, with a plus that turns into a minus */
+.faq{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(20px,5vw,64px)}
+@media(max-width:820px){.faq{grid-template-columns:minmax(0,1fr)}}
+.faq h3{font:700 16px Inter,sans-serif;color:var(--teal2);margin:28px 0 2px}
+.faq h3:first-child{margin-top:0}
+.faq details{padding:0}
+.faq summary{list-style:none;display:flex;align-items:center;gap:16px;min-height:58px;padding:8px 0}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";flex:none;margin-inline-start:auto;width:30px;height:30px;border-radius:50%;background:var(--card);color:var(--teal2);display:grid;place-items:center;font:400 22px/1 Inter,sans-serif;border:1px solid var(--line)}
+.faq details[open] summary::after{content:"\2212";background:var(--teal);color:#fff;border-color:var(--teal)}
+.faq summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:6px}
+.faq details p{margin:0 0 16px;color:var(--mute)}
+/* My account: sign in, or find one booking */
+.acct:not([hidden]){display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:24px;align-items:start;margin-top:12px}
+.acct .login{margin:0;max-width:none}
+.acct .lookout{grid-column:1/-1}
+.acct .lookout:empty{display:none}
+#find{scroll-margin-top:90px}
+/* Review fixes (Dec 2026) */
+/* The Arabic greeting lines up with the heading in left-to-right pages. */
+[dir=ltr] .gold-ar{text-align:left}
+/* The recommended plan stands out: its button is gold. */
+.pk article.pop{box-shadow:0 12px 30px color-mix(in srgb,var(--gold) 22%,transparent)}
+.pk article.pop .btn.teal{background:var(--gold);color:var(--on-gold)}
+/* Phones: plans scroll sideways, with the next card peeking in, instead of one long column. */
+@media(max-width:600px){
+  .pk{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:84%;overflow-x:auto;scroll-snap-type:x mandatory;
+    padding:4px max(5vw,16px) 14px;margin-inline:calc(-1 * max(5vw,16px));scroll-padding-inline:max(5vw,16px);overscroll-behavior-x:contain}
+  .pk article{scroll-snap-align:start}
+  .pk article.pop{box-shadow:none}
+}
+/* Footer links are easier to tap. */
+.footlinks a{display:inline-flex;align-items:center;min-height:32px}
+/* Two-choice switches: text stays centred when it wraps. */
+.seg label{text-align:center;padding:4px 10px;line-height:1.25}
+/* Plan choices: the time and price keep to their lines; the plan name wraps instead. */
+.opts label span{flex:none;white-space:nowrap}
+/* Phones: the booking form's last step shows the summary, so the separate summary box is not repeated below it. */
+@media(max-width:860px){.two:has(form.stepped) .summary{display:none}}
+/* The Arabic greeting on light pages (account, booking, payment) uses the darker gold, so it can be read. */
+main.sandband .gold-ar{color:var(--gold-ink)}
+/* Logo: the owner's calligraphy mark (public/img), gold on green, green on light backgrounds. */
+.logo .mark{height:50px;width:auto;display:block;flex:none}
+header .wrap{padding-block:7px}
+.flogo{display:block;height:96px;width:auto;margin-bottom:12px}
+/* My account: "My details" can fold; its heading is the button. */
+.profilebox summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px}
+.profilebox summary::-webkit-details-marker{display:none}
+.profilebox summary h2{margin:0}
+.profilebox summary::after{content:"+";margin-inline-start:auto;flex:none;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font:400 22px/1 Inter,sans-serif;color:var(--teal2)}
+.profilebox[open] summary::after{content:"\2212"}
+.profilebox[open] summary{margin-bottom:12px}
+/* Phones: each of my bookings is a card using the full width (number and status on top, buttons below). */
+@media(max-width:600px){
+  .stack.bklist{font-size:15px}
+  .stack.bklist tbody{display:grid;gap:12px}
+  .stack.bklist tr{grid-template-columns:1fr auto;gap:6px 12px;padding:14px 16px;background:var(--card);border:1px solid var(--line);border-radius:14px}
+  .stack.bklist td{padding:0;grid-column:1/-1}
+  .stack.bklist td::before{content:none}
+  .stack.bklist td.c-ref{grid-column:1}
+  .stack.bklist td.c-st{grid-column:2;grid-row:1;align-self:start}
+  .stack.bklist td.c-for::before,.stack.bklist td.c-vis::before{content:attr(data-l) ": ";float:none;width:auto;margin:0;color:var(--mute)}
+  .stack.bklist td.c-plan{font-weight:500}
+  .stack.bklist td.c-act{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+  .stack.bklist td.c-act .btn{flex:1;text-align:center}
+}
+/* One booking: on wide screens the updates sit on the right; on narrow screens they come right after the progress bar,
+   before the visit dates. The long private link wraps instead of making the page wider than the screen. */
+.bkview{grid-template-areas:"top side" "more side";row-gap:0}
+.bkview .bk-top{grid-area:top}.bkview .bk-more{grid-area:more}.bkview .bk-side{grid-area:side;grid-row:1/span 2}
+.privlink{overflow-wrap:anywhere}
+@media(max-width:860px){
+  .bkview{grid-template-areas:"top" "side" "more";row-gap:20px}
+  .bkview .bk-side{grid-row:auto}
+}
+@media(max-width:600px){
+  .days{grid-template-columns:repeat(auto-fill,minmax(38px,1fr));gap:4px}
+  .days span{aspect-ratio:auto;height:34px;font-size:11px;border-radius:6px}
+}
+/* Staff app, Finance: the accounts. */
+.acctbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:8px 0}
+.acctbar label{margin:0}.acctbar select,.acctbar input{width:auto}
+.acctblock{margin:10px 0 18px}
+.acctlabel{font-weight:600;margin:14px 0 6px}
+.kpi .neg b{color:var(--bad)}
+.acctdl .btn{margin:4px 6px 4px 0}
+tr.voided td{color:var(--mute);text-decoration:line-through}
+tr.voided td:last-child,tr.voided td .small{text-decoration:none}
+.invlist{margin:4px 0 0;padding-inline-start:18px;font-size:14px}
+.acctblock .kpi{grid-template-columns:repeat(auto-fit,minmax(min(46%,170px),1fr));margin-bottom:8px}
+@media (max-width:560px){.acctblock .kpi b{font-size:20px}.acctblock .kpi{gap:10px}}
+/* My account: messages to customer service. */
+.reqbox summary.btn{list-style:none;cursor:pointer}
+.reqbox summary.btn::-webkit-details-marker{display:none}
+.reqitem{border-top:1px solid var(--line,#e6dcc8);padding:12px 0}
+.reqitem>summary{cursor:pointer;list-style-position:outside}
+.reqitem>summary .st{margin-inline-start:6px}
+.st-open{background:color-mix(in srgb,var(--gold) 22%,transparent)}
+.st-waiting{background:color-mix(in srgb,var(--teal2) 16%,transparent)}
+.thread{list-style:none;margin:12px 0;padding:0;display:grid;gap:10px}
+.thread li{padding:10px 14px;border-radius:12px;max-width:88%;background:var(--sand)}
+.thread li.me{justify-self:end;background:color-mix(in srgb,var(--teal2) 10%,var(--card))}
+.thread li.internal{background:#fff4cf;border:1px dashed #d9b44a}
+.thread p{margin:4px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;max-width:none}
+.thread .files li{padding:0;background:none;max-width:none;border-radius:0}
+.files{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.files a{display:inline-block;padding:3px 10px;border:1px solid var(--line,#e6dcc8);border-radius:999px;background:var(--card);font-size:.85rem;max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:bottom}
+.files a::before{content:"📎 "}
+.reqrate{margin:8px 0 12px;padding:10px 14px;border:1px solid var(--line,#e6dcc8);border-radius:12px;background:var(--card)}
+.reqrate fieldset{border:0;margin:0;padding:0}
+.reqrate legend{font-weight:600;padding:0}
+.starpick{display:inline-flex;flex-direction:row-reverse;gap:2px;margin:4px 0 8px}
+.starpick input{position:absolute;opacity:0;width:1px;height:1px}
+.starpick label{font-size:1.9rem;line-height:1;color:#cfc4ad;cursor:pointer;padding:2px}
+.starpick input:checked~label,.starpick label:hover,.starpick label:hover~label{color:var(--gold,#c79a4a)}
+.starpick input:focus-visible+label{outline:2px solid var(--teal2);border-radius:4px}
+.stars{color:var(--gold,#c79a4a);letter-spacing:2px}
+.reqbox input[type=file],.reqrate input,.reqreply input[type=file]{display:block;margin-top:4px}
+h3.inline{display:inline;margin:0}
+#clientSearch{flex:1 1 380px;max-width:480px}
+details.card>summary{cursor:pointer}
+.bkEdit s{color:var(--mute,#5b6b64)}
+.hp{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);opacity:0;pointer-events:none}
+.contactbox{display:grid;grid-template-columns:2fr 1fr;gap:20px;align-items:start}
+@media (max-width:760px){.contactbox{grid-template-columns:1fr}}
+.reqreply textarea{min-height:70px}
+/* Staff app: customers and requests. */
+.chip{display:inline-block;padding:1px 8px;margin:2px 0;border-radius:10px;font-size:12px;background:color-mix(in srgb,var(--gold) 20%,transparent);color:var(--ink)}
+ul.plain{list-style:none;padding:0;margin:6px 0}
+ul.plain li{padding:5px 0;border-bottom:1px solid var(--line)}
+ul.notes{list-style:none;padding:0;margin:12px 0 0}
+ul.notes li{border-top:1px solid var(--line);padding:8px 0}
+ul.notes p{margin:2px 0 0;white-space:pre-wrap}
+#reqDetail h2,#reqRows,.thread p,#clientDetail ul,#clientDetail td,#clientDetail h2,#clientRows{font-family:Inter,Tahoma,"Segoe UI",Arial,sans-serif}
+/* Staff app: Analysis. Bars are one colour (the brand green): each chart shows one measure. */
+.kpi .delta{display:block;font-size:12px;color:var(--mute);margin-top:2px}
+.anblock{margin:18px 0}
+.anblock h3{margin:0 0 6px}
+.anblock .rowhead{align-items:baseline}
+.colchart{width:100%;height:auto;display:block;overflow:visible}
+.colchart path{fill:var(--teal2)}
+.colchart .hit{fill:transparent}
+.colchart .col:hover path{fill:var(--gold)}
+.colchart .grid{stroke:var(--line);stroke-width:1}
+.colchart .base{stroke:var(--mute);stroke-width:1}
+.colchart .ax{fill:var(--mute);font-size:11px;font-family:Inter,sans-serif}
+.hbar{display:block;width:100%;height:6px;margin-top:4px}
+.hbar rect{fill:var(--teal2)}
+.antable td:first-child{min-width:180px}
+#analysisView .wrap{position:relative}
+.charttip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);padding:4px 8px;border-radius:6px;font-size:13px;white-space:nowrap;z-index:5}
+.two>.anblock{min-width:0}
+/* Staff app: Service. */
+.tabs{display:flex;flex-wrap:wrap;gap:6px;background:var(--sand);padding:5px;border-radius:12px;margin:10px 0}
+.tabs button{flex:1 1 auto;min-height:40px;border:0;border-radius:9px;background:transparent;font:inherit;font-size:15px;cursor:pointer;padding:6px 12px;color:var(--ink)}
+.tabs button[aria-selected=true]{background:var(--card);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.dayhead{display:flex;justify-content:space-between;align-items:baseline;margin:18px 0 4px;border-bottom:2px solid var(--teal2);padding-bottom:4px}
+.dayhead .small b{color:var(--bad)}
+.board td select{min-width:170px}
+.flag{display:inline-block;padding:1px 8px;margin:2px 4px 2px 0;border-radius:10px;font-size:12px;background:color-mix(in srgb,var(--bad) 13%,transparent);color:var(--bad)}
+.qcard{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:start}
+.qcard .thumbs img{width:96px;height:96px;object-fit:cover;border-radius:8px;margin:4px 6px 0 0}
+.qcard .thumbs a{position:relative;display:inline-block}
+.qcard .thumbs a.away img{outline:3px solid var(--bad)}
+.qcard .btns{display:flex;flex-direction:column;gap:6px}
+@media (max-width:600px){.qcard{grid-template-columns:1fr}.qcard .btns{flex-direction:row}}
+.mine{background:color-mix(in srgb,var(--gold) 25%,transparent)}
+.grid2>.span2{grid-column:1/-1}
+/* Analysis: status chips (icon + word, never colour alone), findings, target bullets, reference bars, funnel, cohorts */
+:root{--good:#1d6b45;--watch:#8a5a12;--good-bg:#e5f2ea;--watch-bg:#f8edd6;--bad-bg:#f8e3e1;--neutral-bg:#eeeae2}
+.st{display:inline-flex;align-items:center;gap:4px;font-size:12.5px;font-weight:600;padding:2px 8px;border-radius:999px;white-space:nowrap;line-height:1.5}
+.st.good{color:var(--good);background:var(--good-bg)}.st.watch{color:var(--watch);background:var(--watch-bg)}
+.st.problem{color:var(--bad);background:var(--bad-bg)}.st.neutral{color:var(--mute);background:var(--neutral-bg)}
+.kpi .st{font-size:14px}
+.findings ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.findings li{display:flex;gap:10px;align-items:baseline;padding:10px 12px;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.findings li .st{min-width:64px;justify-content:center}
+.bullets{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px 24px}
+.bullet .bhead{display:flex;justify-content:space-between;gap:8px;align-items:flex-start;margin-bottom:4px}
+.bullet .bhead .st{white-space:normal;text-align:center;flex-shrink:1;max-width:55%}
+.bbar{display:block;width:100%;height:14px}
+.bbar .track{fill:var(--sand)}.bbar .val{fill:var(--teal2)}.bbar .goal{fill:var(--ink)}.bbar .pace{fill:var(--gold)}
+.legend{display:flex;gap:6px 10px;align-items:center;flex-wrap:wrap}
+.key{display:inline-block;width:3px;height:12px;vertical-align:middle}
+.key.goal{background:var(--ink)}.key.pace{background:var(--gold)}.key.ref{background:var(--bad)}
+.refbars{display:grid;gap:8px}
+.rb{display:grid;grid-template-columns:minmax(120px,220px) 1fr auto auto;gap:10px;align-items:center}
+.rb svg{width:100%;height:12px;display:block}
+.rb .bar{fill:var(--teal2)}.rb .ref{fill:var(--bad)}
+.rbval{font-variant-numeric:tabular-nums;white-space:nowrap}
+.funnel{display:grid;gap:2px;max-width:900px}
+.frow{display:grid;grid-template-columns:minmax(140px,240px) 1fr 190px;gap:10px;align-items:center}
+.frow svg{width:100%;height:22px;display:block}.frow rect{fill:var(--teal2)}.frow rect.worst{fill:var(--gold)}
+.fval{font-variant-numeric:tabular-nums;white-space:nowrap}
+.fstep{font-size:12.5px;color:var(--mute);text-align:center;padding-left:min(250px,30%)}
+.fstep.worst{color:var(--watch);font-weight:600}
+table.cohort{border-collapse:separate;border-spacing:2px;font-variant-numeric:tabular-nums}
+table.cohort th{font-size:13px;color:var(--mute);font-weight:600;text-align:left;padding:4px 8px}
+table.cohort td{padding:6px 10px;text-align:center;border-radius:4px}
+table.cohort td:nth-child(-n+3){text-align:left}
+.cohort .h0{background:#eef5f1}.cohort .h1{background:#cfe5da}.cohort .h2{background:#9fcbb5}
+.cohort .h3{background:#5fa385;color:#fff}.cohort .h4{background:#2f7a5c;color:#fff}.cohort .h5{background:#14453a;color:#fff}
+@media (max-width:640px){
+  .rb{grid-template-columns:1fr auto;grid-template-areas:"n v" "b b" "s s"}
+  .rb .rbname{grid-area:n}.rb .rbval{grid-area:v}.rb svg{grid-area:b}.rb .st{grid-area:s;justify-self:start}
+  .frow{grid-template-columns:1fr auto;grid-template-areas:"n v" "b b"}
+  .frow .fname{grid-area:n}.frow .fval{grid-area:v}.frow svg{grid-area:b}
+  .fstep{padding-left:0}
+}
+.antable .st,.rb .st{white-space:normal}
+
+/* Madinah time beside the visitor's own time */
+.clock{display:block;width:fit-content;margin:0 0 12px;padding:4px 10px;border-radius:999px;background:var(--sand);border:1px solid var(--line);font-size:13px;color:var(--mute)}
+.clock[hidden]{display:none}
+.log .when{display:block;font-style:normal;font-size:13px;color:var(--mute)}
+.plans-clock{margin-top:4px}
+
+/* Discount code box on the last step of the booking form */
+.codebox{margin:0 0 14px}
+.codebox input{max-width:260px;text-transform:uppercase;letter-spacing:.04em}
+.codebox .err{color:var(--bad);margin:6px 0 0}
+
+/* News sign-up in the footer */
+.newsform{max-width:380px}
+.newsform p{margin:4px 0 8px;color:var(--on-deep)}
+.newsrow{display:flex;gap:8px}
+.newsrow input[type=email]{flex:1;min-width:0}
+.newsdone{max-width:560px;margin:0 auto}
+.wrap.narrow{max-width:720px}
+/* My account: invite family and friends, and the client's review */
+.invlink{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.invlink input{flex:1 1 260px;min-width:0}
+.invcodes{margin:6px 0;padding-inline-start:20px}
+.revbox fieldset{border:0;margin:8px 0 0;padding:0}
+.revbox legend{font-weight:600;padding:0}
+/* Home page: real, approved reviews only */
+.revlist{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.revcard{background:var(--card);border:1px solid var(--line,#e6dcc8);border-radius:14px;padding:16px 18px;margin:0}
+.revcard .stars{color:var(--gold,#c79a4a);letter-spacing:2px}
+.revcard blockquote{margin:8px 0}
+.revcard figcaption{font-size:.9rem;color:var(--mute,#5b6b66)}
+</style><meta name="robots" content="noindex, nofollow"></head>
+<body><div dir="ltr" lang="en" style="position: sticky; top: 0px; z-index: 999; background: rgb(122, 31, 31); color: rgb(255, 255, 255); font: 600 14px / 1.4 Inter, system-ui, sans-serif; padding: 8px 16px; text-align: center;">Design preview, not the live site: booking, sign-in and payments do not work here. Version c58e329, built 2026-12-17 11:51 UTC.</div>
+<a class="skip" href="#main">Aller au contenu principal</a>
+<header><div class="wrap">
+  <a class="logo" href="#top"><img class="mark" src="img/logo-gold.svg" alt="" width="34" height="50">Al-Ziyarah <span class="ar" lang="ar">الزيارة</span></a>
+  <input type="checkbox" id="navOpen" class="navtoggle" aria-label="Menu" aria-controls="mainNav">
+  <nav id="mainNav"><a href="#plans">Formules</a><a href="#plans" data-view="single">Visite unique</a><a href="fr-account.html#find">Ma réservation</a><a href="fr-account.html" id="accountLink">Mon compte</a><details class="langmenu"><summary aria-label="Langue"><span aria-hidden="true">◍</span> Français</summary><ul><li><a href="index.html" lang="en" dir="ltr" hreflang="en">English</a></li><li><a href="ar.html" lang="ar" dir="rtl" hreflang="ar">العربية</a></li><li><a href="ur.html" lang="ur" dir="rtl" hreflang="ur">اردو</a></li><li><a href="hi.html" lang="hi" dir="ltr" hreflang="hi">हिन्दी</a></li><li><a href="id.html" lang="id" dir="ltr" hreflang="id">Bahasa Indonesia</a></li><li><a href="tr.html" lang="tr" dir="ltr" hreflang="tr">Türkçe</a></li><li><a href="ms.html" lang="ms" dir="ltr" hreflang="ms">Bahasa Melayu</a></li><li><a href="fr.html" lang="fr" dir="ltr" hreflang="fr" aria-current="true">Français</a></li><li><a href="ru.html" lang="ru" dir="ltr" hreflang="ru">Русский</a></li><li><a href="de.html" lang="de" dir="ltr" hreflang="de">Deutsch</a></li></ul></details><a class="cta" href="#book">Réserver</a></nav>
+</div></header>
+
+<main id="main" tabindex="-1">
+<section class="band hero" id="top"><div class="wrap">
+  <div>
+    <p class="ar gold-ar" lang="ar" dir="rtl">اَلسَّلَامُ عَلَيْكَ يَا رَسُولَ اللّٰه</p>
+    <h1>La ziyarah en votre nom</h1>
+    <p class="sub">Votre salam au Prophète ﷺ, où que vous soyez</p>
+    <p>Vous ne pouvez pas vous rendre à Médine ? Nous visitons la Mosquée du Prophète pour vous ou pour un proche. Nous transmettons votre salam sur sa tombe, prions, récitons le Coran et faisons vos douas sur place, puis vous envoyons des nouvelles après chaque visite.</p>
+    <div class="btns"><a class="btn gold" href="#book">Commencer une formule</a><a class="btn ghost" href="#plans">Voir les formules</a></div>
+    <div class="facts">
+      <div><b>Chaque jour</b>ou chaque nuit de vendredi</div>
+      <div><b>1 ou 3 mois</b>ou jusqu'à la fin de l'année</div>
+      <div><b>Dans votre langue</b>des nouvelles après chaque visite</div>
+    </div>
+  </div>
+  <svg viewBox="0 0 640 440" role="img" aria-label="Le Dôme vert et les minarets de la Mosquée du Prophète au coucher du soleil">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b3328"></stop><stop offset=".7" stop-color="#3d7c63"></stop><stop offset="1" stop-color="#e6b873"></stop></linearGradient>
+      <linearGradient id="dome" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4cbc8a"></stop><stop offset="1" stop-color="#1f7a52"></stop></linearGradient>
+      <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#efe9dc"></stop><stop offset="1" stop-color="#cfc6b2"></stop></linearGradient>
+    </defs>
+    <rect width="640" height="440" fill="url(#sky)"></rect>
+    <g fill="#fff" opacity=".75"><circle cx="60" cy="40" r="1.5"></circle><circle cx="150" cy="80" r="1.1"></circle><circle cx="260" cy="30" r="1.4"></circle><circle cx="390" cy="60" r="1"></circle><circle cx="600" cy="50" r="1.5"></circle><circle cx="210" cy="120" r="1"></circle></g>
+    <circle cx="500" cy="70" r="26" fill="#f4dc9c"></circle><circle cx="512" cy="61" r="23" fill="#0f3a2e"></circle>
+    <g fill="#5a8f78" opacity=".6"><rect x="30" y="140" width="14" height="170"></rect><path d="M27 140h20l-10-30z"></path><rect x="600" y="150" width="14" height="160"></rect><path d="M597 150h20l-10-30z"></path></g>
+    <g fill="#e4dccb">
+      <rect x="80" y="110" width="22" height="210"></rect><rect x="76" y="170" width="30" height="8"></rect><rect x="76" y="232" width="30" height="8"></rect><path d="M77 110h28l-14-46z"></path>
+      <rect x="540" y="110" width="22" height="210"></rect><rect x="536" y="170" width="30" height="8"></rect><rect x="536" y="232" width="30" height="8"></rect><path d="M537 110h28l-14-46z"></path>
+    </g>
+    <g fill="#b3a990"><rect x="80" y="110" width="7" height="210"></rect><rect x="540" y="110" width="7" height="210"></rect></g>
+    <rect x="90" y="46" width="2" height="20" fill="#c79a4a"></rect><rect x="550" y="46" width="2" height="20" fill="#c79a4a"></rect>
+    <rect x="130" y="250" width="380" height="90" fill="#ded5c1"></rect>
+    <rect x="130" y="250" width="380" height="8" fill="#efe8d8"></rect>
+    <g fill="#6a604f">
+      <path d="M150 340v-44a14 14 0 0 1 28 0v44z"></path><path d="M196 340v-44a14 14 0 0 1 28 0v44z"></path><path d="M242 340v-44a14 14 0 0 1 28 0v44z"></path>
+      <path d="M370 340v-44a14 14 0 0 1 28 0v44z"></path><path d="M416 340v-44a14 14 0 0 1 28 0v44z"></path><path d="M462 340v-44a14 14 0 0 1 28 0v44z"></path>
+    </g>
+    <rect x="262" y="196" width="116" height="60" fill="#2c8a5e"></rect>
+    <rect x="262" y="196" width="116" height="8" fill="#47ad7f"></rect>
+    <g fill="#1d6646"><rect x="276" y="214" width="10" height="26" rx="5"></rect><rect x="298" y="214" width="10" height="26" rx="5"></rect><rect x="332" y="214" width="10" height="26" rx="5"></rect><rect x="354" y="214" width="10" height="26" rx="5"></rect></g>
+    <path d="M262 198c0-60 26-96 58-108c32 12 58 48 58 108z" fill="url(#dome)"></path>
+    <path d="M320 90c-18 14-30 52-30 108h-28c0-60 26-96 58-108z" fill="#6fd1a3" opacity=".45"></path>
+    <rect x="318" y="58" width="4" height="34" fill="#c79a4a"></rect><circle cx="320" cy="70" r="6" fill="#c79a4a"></circle>
+    <path d="M327 48a9 9 0 1 0 0 14a7 7 0 1 1 0-14z" fill="#c79a4a"></path>
+    <rect x="0" y="340" width="640" height="100" fill="url(#floor)"></rect>
+    <g fill="#f7f3ea"><path d="M20 356h90l-45-24z"></path><path d="M530 356h90l-45-24z"></path></g>
+    <g fill="#bdb39d"><rect x="63" y="356" width="4" height="50"></rect><rect x="573" y="356" width="4" height="50"></rect></g>
+    <g fill="#f8f6f0">
+      <circle cx="210" cy="388" r="5"></circle><path d="M204 393h12l2 18h-16z"></path>
+      <circle cx="250" cy="404" r="5"></circle><path d="M244 409h12l2 18h-16z"></path>
+      <circle cx="400" cy="392" r="5"></circle><path d="M394 397h12l2 18h-16z"></path>
+    </g>
+    <g fill="#2d2b28"><circle cx="440" cy="408" r="5"></circle><path d="M433 413h14l3 20h-20z"></path><circle cx="330" cy="418" r="5"></circle><path d="M323 423h14l3 17h-20z"></path></g>
+  </svg>
+</div></section>
+
+<section class="band" id="how"><div class="wrap">
+  <h2>Comment ça marche</h2>
+  <p class="lead">Trois étapes simples, et vous pouvez commencer aujourd'hui.</p>
+  <ol class="how">
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"></rect><path d="M8 8h8M8 12h8M8 16h5"></path></svg><h3>Choisissez une formule</h3><p>Choisissez des visites quotidiennes, les nuits du vendredi ou une seule visite. Dites-nous pour qui elle est et quelles douas vous souhaitez.</p></li>
+    <li><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M4 22h18v-6a9 9 0 0 0-18 0z"></path><path d="M13 2v5"></path></svg><h3>Nous faisons la visite pour vous</h3><p>À Masjid al-Nabawi, nous transmettons le salam sur la tombe du Prophète ﷺ au nom de la personne, prions, récitons le Coran et faisons vos douas.</p></li>
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"></path><path d="M9 12l2 2 4-4"></path></svg><h3>Vous recevez un compte rendu</h3><p>Après chaque visite, nous vous envoyons un court message sur ce qui a été accompli, pour votre tranquillité.</p></li>
+  </ol>
+</div></section>
+
+<section class="band sandband" id="plans"><div class="wrap">
+  <h2>Formules et tarifs</h2>
+  <p>Choisissez ce qui est accompli à chaque visite, puis chaque jour ou chaque nuit de vendredi (le jeudi après le Maghrib). Le prix suit le temps consacré à l'adoration, et les formules longues reviennent moins cher par visite.</p>
+  <p class="clock plans-clock js-clock">En ce moment à Médine : jeu. 14:52 · Chez vous : jeu. 11:52</p>
+  <div class="modes" role="radiogroup" aria-label="Type de visite">
+    <label><input type="radio" name="viewMode" value="group" checked=""><span><b>Visite de groupe</b><small>Un représentant effectue la visite pour plusieurs personnes à la fois, en nommant chacune.</small></span></label>
+    <label><input type="radio" name="viewMode" value="private"><span><b>Visite privée</b><small>Toute la visite est consacrée à la seule personne que vous avez choisie.</small></span></label>
+  </div>
+  <div class="plantools">
+    <div class="seg planseg" role="radiogroup" aria-label="Fréquence"><label><input type="radio" name="planView" value="daily" checked=""> Chaque jour</label><label><input type="radio" name="planView" value="thursday"> Nuits du vendredi</label><label><input type="radio" name="planView" value="single"> Visite unique</label></div>
+    <label class="curpick" id="curBox"><span>Afficher les prix en</span><select id="curPick"><option value="USD" selected="">USD</option><option value="EUR">EUR</option><option value="GBP">GBP</option><option value="SAR">SAR</option><option value="AED">AED</option><option value="PKR">PKR</option><option value="INR">INR</option><option value="BDT">BDT</option><option value="IDR">IDR</option><option value="MYR">MYR</option><option value="TRY">TRY</option><option value="EGP">EGP</option><option value="NGN">NGN</option><option value="CAD">CAD</option><option value="AUD">AUD</option><option value="AFN">AFN</option><option value="MGA">MGA</option><option value="THB">THB</option><option value="PAB">PAB</option><option value="ETB">ETB</option><option value="VES">VES</option><option value="BOB">BOB</option><option value="GHS">GHS</option><option value="CLF">CLF</option><option value="CNH">CNH</option><option value="CRC">CRC</option><option value="NIO">NIO</option><option value="DKK">DKK</option><option value="ISK">ISK</option><option value="NOK">NOK</option><option value="SEK">SEK</option><option value="CZK">CZK</option><option value="GMD">GMD</option><option value="MKD">MKD</option><option value="DZD">DZD</option><option value="BHD">BHD</option><option value="IQD">IQD</option><option value="JOD">JOD</option><option value="KWD">KWD</option><option value="LYD">LYD</option><option value="RSD">RSD</option><option value="TND">TND</option><option value="MAD">MAD</option><option value="STN">STN</option><option value="BSD">BSD</option><option value="BBD">BBD</option><option value="BZD">BZD</option><option value="BMD">BMD</option><option value="BND">BND</option><option value="HKD">HKD</option><option value="SGD">SGD</option><option value="TTD">TTD</option><option value="XCD">XCD</option><option value="KYD">KYD</option><option value="SBD">SBD</option><option value="GYD">GYD</option><option value="FJD">FJD</option><option value="JMD">JMD</option><option value="LRD">LRD</option><option value="NAD">NAD</option><option value="NZD">NZD</option><option value="SRD">SRD</option><option value="ZWL">ZWL</option><option value="VND">VND</option><option value="AMD">AMD</option><option value="XDR">XDR</option><option value="CVE">CVE</option><option value="ANG">ANG</option><option value="AWG">AWG</option><option value="FOK">FOK</option><option value="HUF">HUF</option><option value="BIF">BIF</option><option value="XOF">XOF</option><option value="XAF">XAF</option><option value="XPF">XPF</option><option value="KMF">KMF</option><option value="CDF">CDF</option><option value="DJF">DJF</option><option value="GNF">GNF</option><option value="RWF">RWF</option><option value="CHF">CHF</option><option value="GGP">GGP</option><option value="HTG">HTG</option><option value="PYG">PYG</option><option value="UAH">UAH</option><option value="IMP">IMP</option><option value="JEP">JEP</option><option value="KID">KID</option><option value="PGK">PGK</option><option value="LAK">LAK</option><option value="HRK">HRK</option><option value="MWK">MWK</option><option value="ZMW">ZMW</option><option value="AOA">AOA</option><option value="MMK">MMK</option><option value="GEL">GEL</option><option value="ALL">ALL</option><option value="HNL">HNL</option><option value="SLL">SLL</option><option value="MDL">MDL</option><option value="RON">RON</option><option value="BGN">BGN</option><option value="SZL">SZL</option><option value="GIP">GIP</option><option value="SHP">SHP</option><option value="FKP">FKP</option><option value="LBP">LBP</option><option value="SDG">SDG</option><option value="SSP">SSP</option><option value="SYP">SYP</option><option value="LSL">LSL</option><option value="AZN">AZN</option><option value="BAM">BAM</option><option value="MZN">MZN</option><option value="ERN">ERN</option><option value="BTN">BTN</option><option value="TWD">TWD</option><option value="TMT">TMT</option><option value="ILS">ILS</option><option value="MRU">MRU</option><option value="TOP">TOP</option><option value="MOP">MOP</option><option value="ARS">ARS</option><option value="CLP">CLP</option><option value="COP">COP</option><option value="CUP">CUP</option><option value="DOP">DOP</option><option value="MXN">MXN</option><option value="PHP">PHP</option><option value="UYU">UYU</option><option value="BWP">BWP</option><option value="GTQ">GTQ</option><option value="ZAR">ZAR</option><option value="BRL">BRL</option><option value="KHR">KHR</option><option value="IRR">IRR</option><option value="OMR">OMR</option><option value="QAR">QAR</option><option value="YER">YER</option><option value="BYN">BYN</option><option value="RUB">RUB</option><option value="SCR">SCR</option><option value="MUR">MUR</option><option value="NPR">NPR</option><option value="LKR">LKR</option><option value="MVR">MVR</option><option value="KES">KES</option><option value="UGX">UGX</option><option value="SOS">SOS</option><option value="TZS">TZS</option><option value="SLE">SLE</option><option value="PEN">PEN</option><option value="KGS">KGS</option><option value="TJS">TJS</option><option value="UZS">UZS</option><option value="WST">WST</option><option value="KZT">KZT</option><option value="MNT">MNT</option><option value="TVD">TVD</option><option value="VUV">VUV</option><option value="KRW">KRW</option><option value="XCG">XCG</option><option value="JPY">JPY</option><option value="CNY">CNY</option><option value="PLN">PLN</option><option value="ZWG">ZWG</option></select></label>
+  </div>
+  <p class="singlenote">Une visite pour un jour particulier, un moment difficile, ou en mémoire d'un être cher disparu.</p>
+  <div class="pk" id="recurringList"><article class="">
+    <h3>Salam quotidien</h3><div class="time">environ 30 minutes par visite</div>
+    <div data-mode="group" data-pat="daily"><div class="price">216&nbsp;$US</div><div class="per"><b>Chaque jour pendant un mois</b><br>30 visites · −10 %</div>
+      <div class="pervisit">8&nbsp;$US par visite, avant remise</div></div><div data-mode="group" data-pat="thursday"><div class="price">93,60&nbsp;$US</div><div class="per"><b>Chaque nuit de vendredi pendant 3 mois</b><br>13 visites · −10 %</div>
+      <div class="pervisit">8&nbsp;$US par visite, avant remise</div></div><div data-mode="private" data-pat="daily"><div class="price">1 080&nbsp;$US</div><div class="per"><b>Chaque jour pendant un mois</b><br>30 visites · −10 %</div>
+      <div class="pervisit">40&nbsp;$US par visite, avant remise</div></div><div data-mode="private" data-pat="thursday"><div class="price">468&nbsp;$US</div><div class="per"><b>Chaque nuit de vendredi pendant 3 mois</b><br>13 visites · −10 %</div>
+      <div class="pervisit">40&nbsp;$US par visite, avant remise</div></div>
+    <ul><li>Le salam au Prophète ﷺ sur sa tombe, ainsi qu'à Abou Bakr et Omar (qu'Allah les agrée)</li><li>Deux unités de prière</li><li>Invocations en citant votre nom</li><li>Photo et note après chaque visite</li></ul>
+    <a class="btn teal" href="#book" data-pick="d-salam">Commencer cette formule</a></article><article class="">
+    <h3>Salam quotidien et récitation</h3><div class="time">environ 1 heure par visite</div>
+    <div data-mode="group" data-pat="daily"><div class="price">378&nbsp;$US</div><div class="per"><b>Chaque jour pendant un mois</b><br>30 visites · −10 %</div>
+      <div class="pervisit">14&nbsp;$US par visite, avant remise</div></div><div data-mode="group" data-pat="thursday"><div class="price">163,80&nbsp;$US</div><div class="per"><b>Chaque nuit de vendredi pendant 3 mois</b><br>13 visites · −10 %</div>
+      <div class="pervisit">14&nbsp;$US par visite, avant remise</div></div><div data-mode="private" data-pat="daily"><div class="price">1 890&nbsp;$US</div><div class="per"><b>Chaque jour pendant un mois</b><br>30 visites · −10 %</div>
+      <div class="pervisit">70&nbsp;$US par visite, avant remise</div></div><div data-mode="private" data-pat="thursday"><div class="price">819&nbsp;$US</div><div class="per"><b>Chaque nuit de vendredi pendant 3 mois</b><br>13 visites · −10 %</div>
+      <div class="pervisit">70&nbsp;$US par visite, avant remise</div></div>
+    <ul><li>Tout le Salam quotidien</li><li>Sourate Yâ-Sîn</li><li>Sourate Al-Mulk</li><li>Vidéo du salam une fois par semaine</li></ul>
+    <a class="btn teal" href="#book" data-pick="d-recite">Commencer cette formule</a></article><article class="pop"><span class="tag">Le meilleur choix</span>
+    <h3>Un juz' par jour</h3><div class="time">environ 2 heures par visite</div>
+    <div data-mode="group" data-pat="daily"><div class="price">594&nbsp;$US</div><div class="per"><b>Chaque jour pendant un mois</b><br>30 visites · −10 %</div>
+      <div class="pervisit">22&nbsp;$US par visite, avant remise</div></div><div data-mode="group" data-pat="thursday"><div class="price">257,40&nbsp;$US</div><div class="per"><b>Chaque nuit de vendredi pendant 3 mois</b><br>13 visites · −10 %</div>
+      <div class="pervisit">22&nbsp;$US par visite, avant remise</div></div><div data-mode="private" data-pat="daily"><div class="price">2 970&nbsp;$US</div><div class="per"><b>Chaque jour pendant un mois</b><br>30 visites · −10 %</div>
+      <div class="pervisit">110&nbsp;$US par visite, avant remise</div></div><div data-mode="private" data-pat="thursday"><div class="price">1 287&nbsp;$US</div><div class="per"><b>Chaque nuit de vendredi pendant 3 mois</b><br>13 visites · −10 %</div>
+      <div class="pervisit">110&nbsp;$US par visite, avant remise</div></div>
+    <ul><li>Tout le Salam quotidien</li><li>Un juz' du Coran à chaque visite</li><li>Une lecture complète du Coran tous les 30 juz</li><li>Invocation de clôture du Coran au nom de la personne</li></ul>
+    <a class="btn teal" href="#book" data-pick="d-juz">Commencer cette formule</a></article><article class="">
+    <h3>Visite quotidienne complète</h3><div class="time">environ 3 heures par visite</div>
+    <div data-mode="group" data-pat="daily"><div class="price">945&nbsp;$US</div><div class="per"><b>Chaque jour pendant un mois</b><br>30 visites · −10 %</div>
+      <div class="pervisit">35&nbsp;$US par visite, avant remise</div></div><div data-mode="group" data-pat="thursday"><div class="price">409,50&nbsp;$US</div><div class="per"><b>Chaque nuit de vendredi pendant 3 mois</b><br>13 visites · −10 %</div>
+      <div class="pervisit">35&nbsp;$US par visite, avant remise</div></div><div data-mode="private" data-pat="daily"><div class="price">4 725&nbsp;$US</div><div class="per"><b>Chaque jour pendant un mois</b><br>30 visites · −10 %</div>
+      <div class="pervisit">175&nbsp;$US par visite, avant remise</div></div><div data-mode="private" data-pat="thursday"><div class="price">2 047,50&nbsp;$US</div><div class="per"><b>Chaque nuit de vendredi pendant 3 mois</b><br>13 visites · −10 %</div>
+      <div class="pervisit">175&nbsp;$US par visite, avant remise</div></div>
+    <ul><li>Tout Un juz' par jour</li><li>Sourates Yâ-Sîn et Al-Mulk</li><li>Prière dans la Rawdah si un permis peut être obtenu (non garanti)</li><li>Vidéo du salam à chaque visite</li></ul>
+    <a class="btn teal" href="#book" data-pick="d-full">Commencer cette formule</a></article></div>
+  <div class="pk" id="singleList"><article class="">
+    <h3>Visite de salam</h3><div class="time">environ 30 minutes </div>
+    <div data-mode="group"><div class="price">25&nbsp;$US</div><div class="per">une visite</div></div><div data-mode="private"><div class="price">125&nbsp;$US</div><div class="per">une visite</div></div>
+    <ul><li>Le salam au Prophète ﷺ sur sa tombe, ainsi qu'à Abou Bakr et Omar (qu'Allah les agrée)</li><li>Deux unités de prière</li><li>Invocations en citant votre nom</li><li>Photos et certificat</li></ul>
+    <a class="btn teal" href="#book" data-pick="s-salam">Réserver cette visite</a></article><article class="">
+    <h3>Visite avec récitation</h3><div class="time">environ 1 heure </div>
+    <div data-mode="group"><div class="price">45&nbsp;$US</div><div class="per">une visite</div></div><div data-mode="private"><div class="price">225&nbsp;$US</div><div class="per">une visite</div></div>
+    <ul><li>Toute la Visite de salam</li><li>Sourates Yâ-Sîn et Al-Mulk</li><li>Vidéo du salam avec le nom</li></ul>
+    <a class="btn teal" href="#book" data-pick="s-recite">Réserver cette visite</a></article><article class="">
+    <h3>Visite longue</h3><div class="time">environ 3 heures </div>
+    <div data-mode="group"><div class="price">95&nbsp;$US</div><div class="per">une visite</div></div><div data-mode="private"><div class="price">475&nbsp;$US</div><div class="per">une visite</div></div>
+    <ul><li>Toute la Visite avec récitation</li><li>Un juz' complet du Coran</li><li>Prière dans la Rawdah si un permis peut être obtenu (non garanti)</li></ul>
+    <a class="btn teal" href="#book" data-pick="s-long">Réserver cette visite</a></article></div>
+  <div class="disc" id="discList"><div data-pat="daily"><b>−10 %</b>Chaque jour pendant un mois</div><div data-pat="daily"><b>−20 %</b>Chaque jour pendant 3 mois</div><div data-pat="thursday"><b>−10 %</b>Chaque nuit de vendredi pendant 3 mois</div><div data-pat="thursday"><b>−20 %</b>Chaque nuit de vendredi jusqu'à la fin de 2027</div></div>
+  <p class="small mt" id="fxNote" hidden="">Les prix en dollar des États-Unis sont approximatifs, au taux du jour. Vous payez en dollar des États-Unis et votre banque fait la conversion. Taux de change : <a href="https://www.exchangerate-api.com">Exchange Rate API</a>.</p>
+</div></section>
+
+
+
+<section class="band" id="update"><div class="wrap upd">
+  <div>
+    <h2>Ce que vous recevez après chaque visite</h2>
+    <p>Un court message dans votre langue, le jour de la visite.</p>
+    <ul class="ticks"><li>La date de la visite, heure de Médine</li><li>Ce qui a été fait, et que vos douas ont été faites</li><li>Des photos, si votre formule en comprend</li><li>Un certificat quand toutes les visites sont faites</li></ul>
+  </div>
+  <figure class="phone"><div class="screen">
+    <div class="sbar" aria-hidden="true" dir="ltr"><span>9:41</span><i class="island"></i><span class="sicons"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"></rect><rect x="5" y="5.5" width="3" height="6.5" rx="1"></rect><rect x="10" y="3" width="3" height="9" rx="1"></rect><rect x="15" y="0" width="3" height="12" rx="1"></rect></svg><svg viewBox="0 0 16 12"><path d="M8 11.5 5.6 9a3.4 3.4 0 0 1 4.8 0zM3.5 7a6.4 6.4 0 0 1 9 0l-1.4 1.4a4.4 4.4 0 0 0-6.2 0zM1.3 4.8a9.5 9.5 0 0 1 13.4 0L13.3 6.2a7.5 7.5 0 0 0-10.6 0z"></path></svg><svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3" fill="none" stroke="currentColor"></rect><rect x="2.5" y="2.5" width="17" height="7" rx="1.5"></rect><rect x="25" y="4" width="1.6" height="4" rx=".8"></rect></svg></span></div>
+    <div class="phonehead"><svg class="back" viewBox="0 0 12 20" aria-hidden="true"><path d="M10 2 2 10l8 8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg><span class="av"><img src="img/logo-gold.svg" alt="" width="17" height="25"></span><b>Al-Ziyarah</b><svg class="tick" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1l2.4 1.8 3 .1.9 2.8 2.4 1.8-.9 2.8.9 2.8-2.4 1.8-.9 2.8-3 .1L10 19l-2.4-1.8-3-.1-.9-2.8L1.3 12.5l.9-2.8-.9-2.8 2.4-1.8.9-2.8 3-.1z"></path><path d="m6.5 10 2.5 2.5 4.5-5" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg><span class="exa">Exemple</span></div>
+    <div class="bubble"><p><b>Visite 12 sur 30 accomplie au nom de Aminah bint Yusuf</b></p><p>Aujourd'hui, jeudi 17 décembre 2026, nous avons visité la Mosquée du Prophète à Médine au nom de Aminah bint Yusuf, transmis le salam au Prophète ﷺ et fait vos douas.</p><p>Lors de cette visite :<br>• Le salam au Prophète ﷺ sur sa tombe, ainsi qu'à Abou Bakr et Omar (qu'Allah les agrée)<br>• Deux unités de prière<br>• Invocations en citant votre nom<br>• Un juz' du Coran à chaque visite</p><p>C'était la visite 12 sur 30. Qu'Allah l'accepte.</p><span class="stamp" aria-hidden="true" dir="ltr">9:41 <svg viewBox="0 0 18 10"><path d="m1 5.5 3 3L10.5 1.5M7.5 7.5l1 1L15.5 1.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></div>
+    <div class="typebar" aria-hidden="true"><span></span><i><svg viewBox="0 0 24 24"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V21h2v-2.1a7 7 0 0 0 6-6.9z"></path></svg></i></div>
+    <i class="homebar" aria-hidden="true"></i>
+  </div></figure>
+  <div class="certmini" aria-label="Exemple">
+    <span class="ar" lang="ar">الزيارة</span>
+    <b>Certificat de visite</b>
+    <small>Ce document atteste que la visite de la Mosquée du Prophète à Médine a été accomplie au nom de</small>
+    <b class="nm">Aminah bint Yusuf</b>
+    <small>Qu'Allah l'accepte.</small>
+    <span class="exa">Exemple</span>
+  </div>
+</div></section>
+
+<section class="band" id="reviews" hidden=""><div class="wrap">
+  <h2>Ce que disent nos clients</h2>
+  <p class="lead">De vrais avis de nos clients, publiés avec leur accord.</p>
+  <div class="revlist" id="revList"></div>
+</div></section>
+
+<section class="band sandband" id="book"><div class="wrap two">
+  <form class="card stepped" id="bookForm" novalidate="" onsubmit="return false">
+    <h2>Réserver</h2>
+    <noscript><p class="msg warn">La réservation nécessite JavaScript. Activez-le dans votre navigateur, ou écrivez-nous depuis la <a href="/fr/contact">page de contact</a>.</p></noscript>
+    <ol class="steps" id="steps"><li aria-current="step"><span>Formule</span></li><li><span>Pour qui</span></li><li><span>Vos coordonnées</span></li><li><span>Vérifier et payer</span></li></ol>
+    <div class="step">
+    <fieldset>
+      <legend>Type de réservation</legend>
+      <div class="seg"><label><input type="radio" name="kind" value="recurring" checked=""> Quotidienne ou nuits de vendredi</label><label><input type="radio" name="kind" value="single"> Visite unique</label></div>
+      <div class="opts" id="planOpts"><label><input type="radio" name="planId" value="d-salam"> Salam quotidien<span>~30 min<br>8&nbsp;$US par visite</span></label><label><input type="radio" name="planId" value="d-recite"> Salam quotidien et récitation<span>~1 h<br>14&nbsp;$US par visite</span></label><label><input type="radio" name="planId" value="d-juz" checked=""> Un juz' par jour<span>~2 h<br>22&nbsp;$US par visite</span></label><label><input type="radio" name="planId" value="d-full"> Visite quotidienne complète<span>~3 h<br>35&nbsp;$US par visite</span></label></div>
+    </fieldset>
+    <fieldset>
+      <legend>Type de visite</legend>
+      <div class="modes inform">
+    <label><input type="radio" name="mode" value="group" checked=""><span><b>Visite de groupe</b><small>Un représentant effectue la visite pour plusieurs personnes à la fois, en nommant chacune.</small></span></label>
+    <label><input type="radio" name="mode" value="private"><span><b>Visite privée</b><small>Toute la visite est consacrée à la seule personne que vous avez choisie.</small></span></label>
+  </div>
+    </fieldset>
+    <fieldset id="schedBox">
+      <legend>Fréquence</legend>
+      <div class="seg schedpat" role="radiogroup" aria-label="Fréquence"><label><input type="radio" name="schedPat" value="daily" checked=""> Chaque jour</label><label><input type="radio" name="schedPat" value="thursday"> Nuits du vendredi</label></div>
+      <div class="opts" id="schedOpts"><label><input type="radio" name="scheduleId" value="daily-7"> Chaque jour pendant 7 jours<span></span></label><label><input type="radio" name="scheduleId" value="daily-30" checked=""> Chaque jour pendant un mois<span>−10 %</span></label><label><input type="radio" name="scheduleId" value="daily-90"> Chaque jour pendant 3 mois<span>−20 %</span></label><label><input type="radio" name="scheduleId" value="daily-monthly"> Chaque jour, renouvelée chaque mois<span>−10 % · facturée chaque mois</span></label></div>
+    </fieldset>
+    <div class="datebox"><label for="startDate" id="startLabel">Date de début (heure de Médine)</label><input id="startDate" name="startDate" type="date" min="2026-12-17"></div>
+    </div>
+    <div class="step" hidden="">
+    <fieldset>
+      <legend>Au nom de</legend>
+      <div class="grid2">
+        <div><label for="forName">Nom complet de la personne</label><input id="forName" name="forName" autocomplete="off" maxlength="120" placeholder="ex. Amina bint Youssef" required=""></div>
+        <div><label for="relationship">Lien avec vous</label><select id="relationship" name="relationship"><option value="Myself">Moi-même</option><option value="Mother">Mère</option><option value="Father">Père</option><option value="Grandparent">Grand-parent</option><option value="Spouse">Époux ou épouse</option><option value="Sibling">Frère ou sœur</option><option value="Child">Enfant</option><option value="Other relative">Autre membre de la famille</option><option value="Friend">Ami(e)</option></select></div>
+      </div>
+      <div class="mt"><label>Cette personne est</label>
+        <div class="radio"><label><input type="radio" name="personStatus" value="living" checked=""> en vie</label><label><input type="radio" name="personStatus" value="deceased"> décédée</label></div>
+      </div>
+      <div class="mt"><label for="duas">Invocations, intentions ou noms à mentionner (facultatif)</label><textarea id="duas" name="duas" maxlength="2000"></textarea></div>
+      <div class="opts mt"><label><input type="checkbox" id="gift"> Offrir en cadeau : les nouvelles sont aussi envoyées à la personne ou à sa famille</label></div>
+      <div id="giftBox" class="mt" hidden=""><label for="giftEmail">Son e-mail</label><input id="giftEmail" name="giftEmail" type="email"></div>
+    </fieldset>
+    </div>
+    <div class="step" hidden="">
+    <fieldset>
+      <legend>Vos coordonnées</legend>
+      <p class="small" id="signedInNote" hidden=""></p>
+      <div class="grid2">
+        <div><label for="clientName">Votre nom</label><input id="clientName" name="clientName" autocomplete="name" maxlength="120" required=""></div>
+        <div><label for="clientEmail">E-mail</label><input id="clientEmail" name="clientEmail" type="email" autocomplete="email" required=""></div>
+        <div><label for="country">Pays</label><input id="country" name="country" autocomplete="country-name" maxlength="80"></div>
+        <div><label for="language">Langue des nouvelles</label><select id="language" name="language"><option value="en">English</option><option value="ar">العربية</option><option value="ur">اردو</option><option value="hi">हिन्दी</option><option value="id">Bahasa Indonesia</option><option value="tr">Türkçe</option><option value="ms">Bahasa Melayu</option><option value="fr" selected="">Français</option><option value="ru">Русский</option><option value="de">Deutsch</option></select></div>
+        <div><label for="updateChannel">Nouvelles par</label><select id="updateChannel" name="updateChannel"><option value="Email">E-mail</option><option value="WhatsApp">WhatsApp</option><option value="Both">Les deux</option></select></div>
+        <div id="phoneBox" hidden=""><label for="phone">Numéro WhatsApp avec l'indicatif du pays</label><input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="+44 7700 900123"></div>
+      </div>
+      <div class="opts mt"><label><input type="checkbox" id="news" name="newsOptIn"> Envoyez-moi de temps en temps des nouvelles et des offres. Je peux arrêter à tout moment.</label></div>
+      <p class="small">Votre compte est créé avec votre e-mail : vous retrouvez toutes vos réservations dans <a href="fr-account.html">Mon compte</a>. Aucun mot de passe.</p>
+    </fieldset>
+    </div>
+    <div class="step" hidden="">
+    <div class="codebox"><label for="discountCode">Code de réduction (si vous en avez un)</label><input id="discountCode" name="discountCode" maxlength="24" autocomplete="off" autocapitalize="characters" spellcheck="false" dir="ltr">
+      <p class="small err" id="codeMsg" hidden="" role="status"></p></div>
+    <div id="review" class="review"><div class="row"><span>Au nom de</span><b>pas encore saisi</b></div><div class="row"><span>Formule</span><b>Un juz' par jour</b></div><div class="row"><span>Type de visite</span><b>Visite de groupe</b></div><div class="row"><span>Durée</span><b>Chaque jour pendant un mois</b></div><div class="row"><span>Visites</span><b>30</b></div><div class="row"><span>Première visite</span><b>jeu. 17 déc. 2026</b></div><div class="row"><span>Dernière visite</span><b>ven. 15 janv. 2027</b></div><div class="row"><span>Remise</span><b>10%</b></div><div class="total">594&nbsp;$US</div><div class="incl"><p>Chaque visite comprend :</p><ul><li>Le salam au Prophète ﷺ sur sa tombe, ainsi qu'à Abou Bakr et Omar (qu'Allah les agrée)</li><li>Deux unités de prière</li><li>Invocations en citant votre nom</li><li>Photo et note après chaque visite</li><li>Un juz' du Coran à chaque visite</li><li>Une lecture complète du Coran tous les 30 juz</li><li>Invocation de clôture du Coran au nom de la personne</li></ul></div></div>
+    <button class="btn teal wide" type="submit" id="bookBtn">Réserver et passer au paiement</button>
+    <p class="small center agree">En réservant, vous acceptez nos <a href="fr-terms.html">conditions d’utilisation</a>, qui comprennent nos politiques de remboursement et de confidentialité.</p>
+    <div id="bookMsg" class="msg" hidden="" role="status"></div>
+    </div>
+    <div class="stepnav" id="stepNav"><button type="button" class="btn ghost" id="stepBack" hidden="">Retour</button><button type="button" class="btn teal" id="stepNext">Suivant</button></div>
+  </form>
+  <aside class="summary" aria-live="polite">
+    <h3>Votre réservation</h3>
+    <div id="sumRows"><div class="row"><span>Au nom de</span><b>pas encore saisi</b></div><div class="row"><span>Formule</span><b>Un juz' par jour</b></div><div class="row"><span>Type de visite</span><b>Visite de groupe</b></div><div class="row"><span>Durée</span><b>Chaque jour pendant un mois</b></div><div class="row"><span>Visites</span><b>30</b></div><div class="row"><span>Première visite</span><b>jeu. 17 déc. 2026</b></div><div class="row"><span>Dernière visite</span><b>ven. 15 janv. 2027</b></div><div class="row"><span>Remise</span><b>10%</b></div></div>
+    <div class="total" id="sumTotal">594&nbsp;$US</div>
+    <div id="sumIncl" class="incl"><p>Chaque visite comprend :</p><ul><li>Le salam au Prophète ﷺ sur sa tombe, ainsi qu'à Abou Bakr et Omar (qu'Allah les agrée)</li><li>Deux unités de prière</li><li>Invocations en citant votre nom</li><li>Photo et note après chaque visite</li><li>Un juz' du Coran à chaque visite</li><li>Une lecture complète du Coran tous les 30 juz</li><li>Invocation de clôture du Coran au nom de la personne</li></ul></div>
+  </aside>
+</div></section>
+
+
+<section class="band" id="faq"><div class="wrap faq">
+  <h2>Questions fréquentes</h2>
+  <div>
+    <h3>Les visites</h3>
+    <details><summary>La visite est-elle vraiment faite chaque jour ?</summary><p>Oui. Avec une formule quotidienne, le salam et l'adoration sont accomplis chaque jour, vendredi compris, et vous recevez des nouvelles après chaque visite. Si un jour est manqué pour une raison quelconque, par exemple une fermeture, nous l'ajoutons à la fin de votre formule.</p></details>
+    <details><summary>Comment savoir que la visite a été faite ?</summary><p>Après chaque visite, vous recevez un compte rendu. Vous pouvez aussi suivre chaque visite de votre formule sur la page de votre réservation ou dans « Mon compte ».</p></details>
+    <details><summary>Quand a lieu la visite de la nuit de vendredi ?</summary><p>La nuit de vendredi commence au coucher du soleil le jeudi : la visite a donc lieu le jeudi soir, après la prière du Maghrib.</p></details>
+    <details><summary>Peut-on prier dans la Rawdah ?</summary><p>L'accès à la Rawdah nécessite un permis réservé à l'avance via l'application officielle Nusuk, et les places sont limitées. Quand un permis est disponible, nous y prions ; sinon, ailleurs dans la mosquée, et nous indiquons l'endroit dans les nouvelles.</p></details>
+    <h3>Réservation et paiement</h3>
+    <details><summary>Puis-je réserver pour une personne en vie ?</summary><p>Oui. Vous pouvez réserver pour vous-même, pour un proche en vie ou pour une personne décédée.</p></details>
+    <details><summary>Dans quelle devise vais-je payer ?</summary><p>Les prix sont affichés dans votre devise à titre indicatif. Vous payez en riyals saoudiens et votre banque fait la conversion. Vous pouvez aussi payer par virement ou par un service de transfert d'argent, ou demander à quelqu'un de payer pour vous.</p></details>
+    <details><summary>Puis-je arrêter une formule ou être remboursé ?</summary><p>Notre <a href="fr-refunds.html">politique de remboursement</a> explique quand vous pouvez arrêter une formule et comment se font les remboursements.</p></details>
+  </div>
+</div></section>
+
+<div class="bookbar away" id="bookBar"><span id="fromPrice">À partir de <bdi dir="ltr">8&nbsp;$US</bdi> la visite</span><a class="btn gold" href="#book">Réserver</a></div>
+</main>
+
+<footer class="band"><div class="wrap">
+  <div><img class="flogo" src="img/logo-gold.svg" alt="" width="65" height="96"><b>Al-Ziyarah <span class="ar" lang="ar">الزيارة</span></b><br>Transmettre le salam à la Mosquée du Prophète au nom de ceux qui ne peuvent pas voyager.</div>
+  <form class="newsform" method="post" action="/fr/news" onsubmit="return false"><label for="newsEmail"><b>Nouvelles et occasions bénies</b></label><p class="small">Quelques e-mails par an : le Ramadan, les nuits bénies et nos offres. Vous pouvez arrêter à tout moment.</p>
+    <div class="newsrow"><input type="email" id="newsEmail" name="email" required="" maxlength="200" autocomplete="email" placeholder="Votre e-mail" aria-label="Votre e-mail" dir="ltr">
+    <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true"><button class="btn gold sm" type="submit">S’inscrire</button></div></form>
+  <div class="footlinks"><a href="fr-contact.html">Nous contacter</a><a href="fr-terms.html">Conditions d’utilisation</a><a href="fr-refunds.html">Politique de remboursement</a><a href="fr-privacy.html">Politique de confidentialité</a><a title="Not available in the preview">Connexion équipe</a></div>
+</div></footer>
+
+
+
+
+
+
+</body></html>
