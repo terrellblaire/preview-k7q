@@ -1,0 +1,17 @@
+/* Small pictures of the office stationery (Staff App → Letters → Office stationery, and the design preview).
+   Each is the real page in a frame, made smaller, so it always shows the current design and details. */
+.thumbbox{display:flex;align-items:center;justify-content:center;height:236px;margin:0 0 12px;background:#e9e2d3;border-radius:8px;overflow:hidden}
+.thumbbox span{display:block;position:relative;overflow:hidden;background:#fff;box-shadow:0 2px 10px #0003;flex:none}
+.thumbbox iframe{display:block;border:0;transform-origin:0 0;pointer-events:none;max-width:none}
+.t-a4{width:147px;height:208px}.t-a4 iframe{width:794px;height:1123px;transform:scale(.1852)}
+.t-dl{width:200px;height:94px}.t-dl iframe{width:794px;height:374px;transform:scale(.2519)}
+.t-env{width:200px;height:100px}.t-env iframe{width:832px;height:416px;transform:scale(.2404)}
+.t-card{width:225px;height:145px}.t-card iframe{width:321px;height:208px;transform:scale(.7)}
+.t-mail{width:180px;height:208px}.t-mail iframe{width:640px;height:740px;transform:scale(.2813)}
+.t-sig{width:246px;height:86px}.t-sig iframe{width:640px;height:224px;transform:scale(.3844)}
+.thumbgo{display:flex;flex-wrap:wrap;gap:8px}
+/* The preview's list */
+.stlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:20px;list-style:none;margin:20px 0;padding:0}
+.stlist li{margin:0}
+.stlist .thumbbox{margin-bottom:8px}
+.stlist .also{display:block;font-size:14px;margin-top:2px}
