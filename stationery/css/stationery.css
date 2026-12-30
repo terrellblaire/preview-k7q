@@ -1,0 +1,226 @@
+/* Office stationery and official letters (src/stationery.js). Sizes in millimetres, so print matches the paper.
+   Colours: the site's "Emerald & Brass" palette. */
+:root{--green:#14453a;--green2:#0f362d;--gold:#c79a4a;--gold-d:#a87d2a;--ivory:#f5f0e6;--ink:#13201b;--mute:#5b6b64;--line:#e3dac8}
+@page{size:A4;margin:0}
+@page dl{size:210mm 99mm;margin:0}
+@page card{size:85mm 55mm;margin:0}
+@page envelope{size:220mm 110mm;margin:0}
+*{box-sizing:border-box}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0;background:#d9d3c6;color:var(--ink);font:10.5pt/1.55 Inter,"Noto Sans Arabic",Arial,sans-serif;padding:16px 8px 40px}
+[lang=ar]{font-family:"Noto Sans Arabic",Tahoma,sans-serif}
+bdi{unicode-bidi:isolate}
+mark.todo{background:#fff1c2;color:#7a5600;padding:0 2px;border-radius:2px;font-weight:500}
+.screenbar{max-width:210mm;margin:0 auto 12px;display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+.screenbar button,.screenbar a{font:600 14px Inter,sans-serif;background:var(--green);color:#fff;border:0;border-radius:8px;padding:9px 15px;cursor:pointer;text-decoration:none}
+.screenbar a.light{background:#fff;color:var(--green);border:1px solid var(--green)}
+.sheet{position:relative;margin:0 auto 14px;background:#fff;box-shadow:0 2px 16px #0002;overflow:hidden}
+
+/* ---- A4: letterhead, continuation sheet, letters ---- */
+.sheet.a4{width:210mm;min-height:297mm}
+.fixed-top{position:absolute;top:0;left:0;right:0;padding:11mm 18mm 0;z-index:1}
+.fixed-bottom{position:absolute;bottom:0;left:0;right:0;z-index:1}
+.lh-water{position:absolute;left:50%;top:auto;bottom:37mm;width:34mm;transform:translateX(-50%);opacity:.055;pointer-events:none}
+table.frame{width:100%;border-collapse:collapse;position:relative;z-index:2}
+table.frame td{padding:0}
+.sp-top{height:47mm}.cont .sp-top{height:30mm}
+.sp-bottom{height:30mm}
+.content{padding:0 18mm}
+
+.lh-head{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8mm}
+.lh-head .brand{display:block;color:var(--green);font-weight:700;font-size:19pt;letter-spacing:.2px;line-height:1.1}
+.lh-head .legal{display:block;color:var(--ink);font-size:8.2pt;margin-top:1.4mm}
+.lh-head .tag{display:block;color:var(--gold-d);font-size:7.6pt;margin-top:.6mm}
+.lh-ar{text-align:right}
+.lh-ar .brand{font-size:21pt;font-weight:700;line-height:1.15}
+.lh-ar .legal{font-size:8.6pt}.lh-ar .tag{font-size:8pt}
+.lh-logo{width:15.5mm;height:auto;display:block}
+.lh-rule{display:flex;align-items:center;gap:3mm;margin-top:4mm;color:var(--gold)}
+.lh-rule i{flex:1;height:0;border-top:.5mm solid var(--gold);position:relative}
+.lh-rule i::after{content:"";position:absolute;left:0;right:0;top:.6mm;border-top:.2mm solid var(--gold)}
+.lh-rule span{font-size:6pt;line-height:1}
+.lh-rule.thin{margin-top:2.5mm}.lh-rule.thin i{border-top-width:.3mm}.lh-rule.thin i::after{display:none}
+.lh-small{display:flex;align-items:center;gap:3mm;color:var(--green)}
+.lh-small b{font-size:12pt}.lh-small span{font-size:13pt;font-weight:700;margin-left:auto}
+.lh-small img{width:7mm;height:auto}
+
+.lh-foot{padding:0}
+.lh-foot .cols{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6mm;padding:3mm 18mm 3mm;border-top:.4mm solid var(--gold);font-size:7.4pt;line-height:1.5;color:var(--mute)}
+.lh-foot .cols span{display:block}
+.lh-foot .mid{text-align:center;color:var(--green);font-weight:500}
+.lh-foot .ar{text-align:right;font-size:7.8pt}
+.lh-foot .band{display:flex;justify-content:space-between;background:var(--green);color:#e9dcc0;font-size:6.8pt;letter-spacing:.4px;padding:1.8mm 18mm;border-top:.8mm solid var(--gold)}
+
+/* A letter */
+.letter{position:relative}
+.draftmark{position:absolute;top:-6mm;inset-inline-end:0;margin:0;color:#b3261e;border:.4mm solid #b3261e;border-radius:1mm;padding:.5mm 2.5mm;font-weight:700;font-size:8pt;letter-spacing:.5px}
+.lt-meta{border-collapse:collapse;margin:0 0 7mm;font-size:9.4pt}
+.lt-meta th{text-align:start;font-weight:600;color:var(--green);padding:0 4mm .8mm 0;vertical-align:baseline;white-space:nowrap}
+[dir=rtl] .lt-meta th{padding:0 0 .8mm 4mm}
+.lt-meta td{padding:0 0 .8mm;vertical-align:baseline}
+.hijri{color:var(--mute)}
+.lt-to{display:flex;flex-direction:column;margin:0 0 6mm}
+.lt-to .lbl,.lt-subject .lbl{color:var(--gold-d);font-weight:600;font-size:8.6pt}
+.lt-to b{font-size:11pt}
+.lt-subject{font-weight:600;margin:0 0 5mm;padding-bottom:2mm;border-bottom:.2mm solid var(--line)}
+.lt-body p{margin:0 0 3.5mm;orphans:2;widows:2}
+.saw{font-family:Amiri,serif;font-size:1.15em;line-height:1}
+.lt-end{display:flex;justify-content:space-between;align-items:flex-end;gap:10mm;margin-top:10mm;break-inside:avoid}
+.lt-check{display:flex;flex-direction:column;align-items:flex-end;gap:1mm;width:40mm;text-align:end;font-size:7.4pt;line-height:1.4;color:var(--mute)}
+.lt-qr{width:25mm;height:25mm;display:block}
+.lt-sign{display:flex;flex-direction:column}
+.lt-sign .for{color:var(--mute);font-size:9pt;margin-bottom:12mm}
+.lt-sign b{color:var(--green);font-size:11pt}
+.lt-sign span:last-child{color:var(--mute)}
+
+/* ---- Compliments slip (DL) ---- */
+.sheet.dl{width:210mm;height:99mm;page:dl;display:flex;flex-direction:column}
+.dl .lh-head{padding:7mm 16mm 0}
+.dl .lh-head .brand{font-size:15pt}.dl .lh-ar .brand{font-size:17pt}
+.dl .lh-logo{width:11mm}
+.dl .lh-rule{margin:2.5mm 16mm 0}
+.slip-mid{flex:1;display:flex;align-items:center;justify-content:center;gap:12mm}
+.slip-mid .with{margin:0;font:italic 500 14pt Inter,sans-serif;color:var(--green)}
+.slip-mid .with.ar{font:700 18pt Amiri,serif;color:var(--gold-d)}
+.dl .lh-foot .cols{padding:2mm 16mm;font-size:6.8pt}
+.dl .lh-foot .band{padding:1.4mm 16mm}
+
+/* ---- Business card ---- */
+.sheet.card{width:85mm;height:55mm;page:card}
+.card.front{background:var(--green);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.card .frame-line{position:absolute;inset:3mm;border:.25mm solid var(--gold);border-radius:1mm;opacity:.8}
+.card-logo{width:14mm;height:auto}
+.card-names{display:flex;gap:3mm;align-items:baseline;margin-top:2mm}
+.card-names b{font-size:12pt;letter-spacing:.3px}
+.card-names span{font-size:13pt;font-weight:700;color:var(--gold)}
+.card-tag{margin:1mm 0 0;font-size:6pt;letter-spacing:1.2px;text-transform:uppercase;color:#d8c69c}
+.card.back{padding:6mm 6mm 0}
+.card .people{display:grid;grid-template-columns:1fr 1fr;gap:3mm}
+.card .people b{display:block;color:var(--green);font-size:9.6pt;line-height:1.25}
+.card .people span{display:block;color:var(--mute);font-size:6.8pt;margin-top:.6mm}
+.card .people .ar{text-align:right}
+.card .people .ar b{font-size:10pt}
+.card-rule{height:0;border-top:.3mm solid var(--gold);margin:3.5mm 0 3mm;width:16mm}
+.card .contact{display:flex;flex-direction:column;gap:.6mm;font-size:7pt;color:var(--ink)}
+.card .contact i{display:inline-block;width:3.6mm;font-style:normal;font-weight:700;color:var(--gold-d)}
+.card-mark{position:absolute;right:6mm;bottom:7mm;width:6mm;height:auto}
+.card-qr{position:absolute;right:5mm;bottom:6mm;width:17mm;height:17mm}
+.card-band{position:absolute;left:0;right:0;bottom:0;height:2.6mm;background:var(--green);border-top:.6mm solid var(--gold)}
+
+/* ---- Envelope (DL) ---- */
+.sheet.env{width:220mm;height:110mm;page:envelope}
+.env-from{position:absolute;top:9mm;left:12mm;display:flex;gap:3mm;align-items:flex-start;font-size:7.6pt;color:var(--mute)}
+.env-from img{width:9mm;height:auto}
+.env-from div{display:flex;flex-direction:column}
+.env-from b{color:var(--green);font-size:11pt;margin-bottom:.6mm}
+.env-from b span{color:var(--gold-d);margin-left:1.5mm}
+.env-to{position:absolute;left:105mm;top:52mm;width:100mm;display:flex;flex-direction:column;font-size:11pt;line-height:1.45}
+.env-to[dir=rtl]{left:15mm}
+.env-band{position:absolute;left:0;right:0;bottom:0;height:3mm;background:var(--green);border-top:.7mm solid var(--gold)}
+
+/* ---- For a print shop: 3 mm of colour past the cut, and cutting marks, on a sheet 10 mm larger on every side ---- */
+@page pa4{size:230mm 317mm;margin:0}
+@page pdl{size:230mm 119mm;margin:0}
+@page pcard{size:105mm 75mm;margin:0}
+@page penvelope{size:240mm 130mm;margin:0}
+.press{position:relative;width:max-content;margin:0 auto 14px;padding:10mm;background:#fff;box-shadow:0 2px 16px #0002}
+.press .sheet{margin:0;box-shadow:none;overflow:visible;page:auto}
+.p-a4{page:pa4}.p-dl{page:pdl}.p-card{page:pcard}.p-envelope{page:penvelope}
+.press .sheet.a4{height:297mm;min-height:0}
+.press .lh-foot{margin:0 -3mm -3mm}
+.press .lh-foot .cols{padding-left:21mm;padding-right:21mm}
+.press .lh-foot .band{padding-left:21mm;padding-right:21mm;padding-bottom:4.8mm}
+.press .dl .lh-foot .cols{padding-left:19mm;padding-right:19mm}
+.press .dl .lh-foot .band{padding-left:19mm;padding-right:19mm;padding-bottom:4.4mm}
+.press .card.front{background:none;z-index:0}
+.press .card.front::before{content:"";position:absolute;inset:-3mm;background:var(--green);z-index:-1}
+.press .card-band{left:-3mm;right:-3mm;bottom:-3mm;height:5.6mm}
+.press .env-band{left:-3mm;right:-3mm;bottom:-3mm;height:6mm}
+.marks i{position:absolute;background:#000}
+.marks .h{width:5mm;height:.25pt;min-height:.1mm}.marks .v{height:5mm;width:.25pt;min-width:.1mm}
+.marks .h:is(.tl,.tr){top:10mm}.marks .h:is(.bl,.br){bottom:10mm}
+.marks .h:is(.tl,.bl){left:1mm}.marks .h:is(.tr,.br){right:1mm}
+.marks .v:is(.tl,.bl){left:10mm}.marks .v:is(.tr,.br){right:10mm}
+.marks .v:is(.tl,.tr){top:1mm}.marks .v:is(.bl,.br){bottom:1mm}
+
+/* Lines above a sheet, on screen only */
+.barnote,.genuine{max-width:210mm;margin:0 auto 12px;font-size:14px;line-height:1.5}
+.genuine{background:#fff;border:1px solid var(--line);border-inline-start:4px solid var(--green);border-radius:8px;padding:10px 14px}
+.genuine b{color:var(--green)}
+.genuine b::before{content:"✓ "}
+
+/* As a small picture in a list (the address ends in #thumb, public/js/print.js) */
+body.thumb{padding:0;background:#fff;overflow:hidden}
+.thumb .screenbar{display:none}
+.thumb :is(.sheet.a4,.sheet.dl,.sheet.env,.sheet.card){margin:0;box-shadow:none;zoom:1}
+.thumb .sheet.card.back{display:none}
+
+/* ---- Print ---- */
+/* The second and later pages of a letter are numbered (browsers that can; the first page needs no number). */
+/* The page margins are 0, so the number's box is moved down from the top edge to just above the foot of the sheet. */
+@page letter{@top-right{content:counter(page) " / " counter(pages);height:5mm;margin-top:264mm;margin-bottom:-269mm;padding-right:18mm;font:8pt Inter,Arial,sans-serif;color:#55625c}}
+@page letter:first{@top-right{content:none}}
+@media print{
+  body{background:none;padding:0}
+  .noprint{display:none!important}
+  .sheet{margin:0;box-shadow:none;break-after:page}
+  .sheet:last-of-type{break-after:auto}
+  .sheet.a4{min-height:0;overflow:visible;background:none} /* The page number lies under the sheet. */
+  .a4 .fixed-top{position:fixed}
+  .a4 .fixed-bottom{position:fixed}
+  .a4 .lh-water{position:fixed}
+  .a4:has(.letter){page:letter}
+  .a4:has(.letter) .sp-bottom{height:35mm}
+  .press{margin:0;box-shadow:none;break-after:page}.press:last-of-type{break-after:auto}
+  .press .sheet{break-after:auto}
+  .press .a4 :is(.fixed-top,.fixed-bottom,.lh-water){position:absolute}
+}
+@media screen and (max-width:830px){
+  body{padding:8px 0 24px}
+  .sheet.a4{zoom:.48}
+  .sheet.dl,.sheet.env{zoom:.45}
+  .press{zoom:.43}.press.p-card{zoom:.9}.press .sheet{zoom:1!important}
+}
+@media screen and (max-width:400px){.sheet.a4,.sheet.dl,.sheet.env{zoom:.42}.press{zoom:.38}}
+@media screen and (max-width:350px){.sheet.a4,.sheet.dl,.sheet.env{zoom:.37}.press{zoom:.33}.press.p-card{zoom:.78}.sheet.card{zoom:.95}}
+/* A letter read on a phone: the text at a readable size, with the letterhead above and below it.
+   Printing and saving as PDF still give the A4 sheet. The blank letterhead stays a small picture of the paper. */
+@media screen and (max-width:600px){
+  .screenbar{padding:0 12px;margin-bottom:8px}
+  .screenbar button,.screenbar a{flex:1;min-height:46px;display:flex;align-items:center;justify-content:center;text-align:center}
+  .sheet.a4:has(.letter){zoom:1;width:auto;min-height:0;margin:0 12px;border-radius:8px;display:flex;flex-direction:column}
+  .a4:has(.letter) :is(.fixed-top,.fixed-bottom){position:static}
+  .a4:has(.letter) .fixed-top{padding:20px 18px 0}
+  .a4:has(.letter) .fixed-bottom{order:3}
+  .a4:has(.letter) .lh-water{display:none}
+  .barnote,.genuine{margin:0 12px 10px}
+  .lt-end{margin-top:28px}.lt-check{display:none}
+  .a4:has(.letter) :is(.sp-top,.sp-bottom){height:22px}
+  .a4:has(.letter) .content{padding:0 18px}
+  .a4:has(.letter) .lh-head{gap:10px;align-items:start}
+  .a4:has(.letter) .lh-head .brand{font-size:18px;line-height:1.3}
+  .a4:has(.letter) .lh-head :is(.legal,.tag){font-size:12px;line-height:1.5;margin-top:3px}
+  .a4:has(.letter) .lh-logo{width:40px}
+  .letter{font-size:16px;line-height:1.65;overflow-wrap:anywhere}
+  .lt-meta{font-size:14px;margin-bottom:20px}
+  .lt-to{margin-bottom:18px}
+  .lt-to .lbl,.lt-subject .lbl,.lt-sign .for{font-size:14px}
+  .lt-to b,.lt-sign b{font-size:16px}
+  .lt-body p{margin-bottom:14px}
+  .lt-sign .for{margin-bottom:24px}
+  .draftmark{position:static;width:max-content;font-size:13px;margin-bottom:14px}
+  .a4:has(.letter) .lh-foot .cols{grid-template-columns:1fr 1fr;gap:10px 16px;padding:14px 18px;font-size:12px}
+  .a4:has(.letter) .lh-foot .mid{grid-row:2;grid-column:1/-1;font-size:13px}
+  .a4:has(.letter) .lh-foot .band{padding:9px 18px;font-size:11px;letter-spacing:0;gap:12px}
+}
+
+/* ---- Email signature page ---- */
+.pg-sig{background:var(--ivory)}
+.sigpage{max-width:720px;margin:0 auto;background:#fff;border-radius:10px;padding:24px 28px;box-shadow:0 2px 14px #0001}
+.sigpage.wide{max-width:1040px}
+.sigpage h1{color:var(--green);margin:0 0 6px;font-size:22px}
+.sigpage h2{color:var(--green);font-size:16px;margin:22px 0 6px}
+.sigbox{border:1px dashed var(--line);border-radius:8px;padding:18px;margin:16px 0}
+.sigpage button{font:600 14px Inter,sans-serif;background:var(--green);color:#fff;border:0;border-radius:8px;padding:9px 15px;cursor:pointer}
+.sigpage li{margin-bottom:6px}
+.sigpage a{color:var(--green)}
